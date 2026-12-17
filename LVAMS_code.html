@@ -1,0 +1,4030 @@
+<!-- LVAMS folder verification -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Visitor and Attendance Management System (LVAMS) - Prototype</title>
+  <style data-stitch-css-vh="aed5f9ce7958b89c===
+    /* Base theme variables: simple, high-contrast academic palette */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --entry: #047857;
+      --entry-hover: #065f46;
+      --exit: #c2410c;
+      --exit-hover: #9a3412;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top prototype warning banner */
+    .prototype-banner {
+      background-color: #fef08a;
+      color: #713f12;
+      border-bottom: 2px solid #eab308;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    /* App header */
+    .app-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .live-clock {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .session-pill.show {
+      display: inline-flex;
+    }
+
+    .role-tag {
+      background: #fef08a;
+      color: #713f12;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-btn:hover {
+      background: #ffffff;
+    }
+
+    .header-btn-logout {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .header-btn-logout:hover {
+      background: #b91c1c;
+    }
+
+    /* Login screen */
+    .login-wrap {
+      max-width: 480px;
+      margin: 42px auto;
+      padding: 0 20px;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-toggle {
+      padding-right: 84px !important;
+    }
+
+    .toggle-pin-btn {
+      position: absolute;
+      right: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .toggle-pin-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .login-footer-link {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .login-footer-link a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    .role-notice {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .role-notice.show {
+      display: block;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    /* Large entrance-friendly navigation tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Card layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Form controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type=&#34;text&#34;],
+    input[type=&#34;password&#34;],
+    input[type=&#34;date&#34;],
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 18px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+    }
+
+    /* Big entrance action buttons */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-xl {
+      padding: 18px 24px;
+      font-size: 22px;
+      min-height: 64px;
+    }
+
+    .btn-lg {
+      padding: 14px 20px;
+      font-size: 17px;
+      min-height: 50px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .btn-entry {
+      background: var(--entry);
+      color: #ffffff;
+    }
+
+    .btn-entry:hover {
+      background: var(--entry-hover);
+    }
+
+    .btn-exit {
+      background: var(--exit);
+      color: #ffffff;
+    }
+
+    .btn-exit:hover {
+      background: var(--exit-hover);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Status feedback banner */
+    .status-msg {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-size: 17px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status-msg.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .status-msg.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    /* Quick sample credentials helper */
+    .sample-hint {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .sample-hint strong {
+      color: var(--text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge-inside {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-completed {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge-active {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Filter toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Report stats grid */
+    .report-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .report-controls .form-group {
+      min-width: 240px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-box.stat-total {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box.stat-total .stat-value {
+      color: var(--primary);
+    }
+
+    /* Backup buttons row */
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .tab-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid,
+      .action-row,
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  ">
+    /* Base theme variables: simple, high-contrast academic palette */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --entry: #047857;
+      --entry-hover: #065f46;
+      --exit: #c2410c;
+      --exit-hover: #9a3412;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 1024px;
+    }
+
+    /* Top prototype warning banner */
+    .prototype-banner {
+      background-color: #fef08a;
+      color: #713f12;
+      border-bottom: 2px solid #eab308;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    /* App header */
+    .app-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .live-clock {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .session-pill.show {
+      display: inline-flex;
+    }
+
+    .role-tag {
+      background: #fef08a;
+      color: #713f12;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-btn:hover {
+      background: #ffffff;
+    }
+
+    .header-btn-logout {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .header-btn-logout:hover {
+      background: #b91c1c;
+    }
+
+    /* Login screen */
+    .login-wrap {
+      max-width: 480px;
+      margin: 42px auto;
+      padding: 0 20px;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-toggle {
+      padding-right: 84px !important;
+    }
+
+    .toggle-pin-btn {
+      position: absolute;
+      right: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .toggle-pin-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .login-footer-link {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .login-footer-link a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    .role-notice {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .role-notice.show {
+      display: block;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    /* Large entrance-friendly navigation tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Card layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Form controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 18px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+    }
+
+    /* Big entrance action buttons */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-xl {
+      padding: 18px 24px;
+      font-size: 22px;
+      min-height: 64px;
+    }
+
+    .btn-lg {
+      padding: 14px 20px;
+      font-size: 17px;
+      min-height: 50px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .btn-entry {
+      background: var(--entry);
+      color: #ffffff;
+    }
+
+    .btn-entry:hover {
+      background: var(--entry-hover);
+    }
+
+    .btn-exit {
+      background: var(--exit);
+      color: #ffffff;
+    }
+
+    .btn-exit:hover {
+      background: var(--exit-hover);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Status feedback banner */
+    .status-msg {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-size: 17px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status-msg.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .status-msg.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    /* Quick sample credentials helper */
+    .sample-hint {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .sample-hint strong {
+      color: var(--text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge-inside {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-completed {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge-active {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Filter toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Report stats grid */
+    .report-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .report-controls .form-group {
+      min-width: 240px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-box.stat-total {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box.stat-total .stat-value {
+      color: var(--primary);
+    }
+
+    /* Backup buttons row */
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .tab-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid,
+      .action-row,
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mandatory prototype banner -->
+  <div class="prototype-banner">PROTOTYPE - sample data only</div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Aklan State University – Ibajay Campus</h1>
+        <p class="app-subtitle">Library Visitor and Attendance Management System (LVAMS) • Staff/Admin Portal</p>
+      </div>
+      <div class="header-right">
+        <div class="live-clock" id="liveClock" aria-live="polite">Loading time...</div>
+        <div class="session-pill" id="sessionPill">
+          <span id="sessionStaffName">Staff</span>
+          <span class="role-tag" id="sessionRoleBadge">Role</span>
+        </div>
+        <a href="LVAMS_terminal.html" target="_blank" rel="noopener" class="header-btn" title="Open Self-Service Attendance Terminal">Attendance Terminal</a>
+        <button type="button" id="btnLogout" class="header-btn header-btn-logout" style="display: none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- INITIAL ADMINISTRATOR SETUP VIEW (Shown ONLY when no Administrator account exists) -->
+  <section id="initialSetupView" class="login-wrap" style="display: none;" aria-label="Initial Administrator Setup">
+    <div class="login-card">
+      <h2 class="login-title">Initial Administrator Setup</h2>
+      <p class="login-subtitle">No administrator account exists yet. Create the first Administrator account to initialize LVAMS.</p>
+
+      <form id="initialSetupForm" onsubmit="return false;">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="setupAdminId">Staff ID</label>
+          <input type="text" id="setupAdminId" placeholder="e.g. ASU-ADMIN-001" autocomplete="off">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="setupAdminName">Full Name</label>
+          <input type="text" id="setupAdminName" placeholder="e.g. Head Librarian" autocomplete="name">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="setupAdminUsername">Username</label>
+          <input type="text" id="setupAdminUsername" placeholder="Choose an admin username" autocomplete="username">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="setupAdminAttendancePin">Attendance PIN (4 digits)</label>
+          <input type="password" id="setupAdminAttendancePin" placeholder="Create a separate 4-digit attendance PIN" inputmode="numeric" maxlength="4" autocomplete="off">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="setupAdminPassword">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="setupAdminPassword" class="input-with-toggle" placeholder="Create a strong password" autocomplete="new-password">
+            <button type="button" id="toggleSetupPwBtn" class="toggle-pin-btn" aria-label="Show or hide password">Show</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="setupAdminConfirmPassword">Confirm Password</label>
+          <input type="password" id="setupAdminConfirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+        </div>
+
+        <button type="submit" id="btnCompleteSetup" class="btn btn-lg btn-primary" style="width: 100%;">Create Administrator Account</button>
+      </form>
+
+      <div id="setupError" class="status-msg error" role="alert" aria-live="polite"></div>
+
+      <div class="sample-hint">
+        <em>Academic Prototype Notice: Browser localStorage authentication is for prototype demonstration only and is not production-ready security. Once created, initial setup will lock automatically.</em>
+      </div>
+
+      <div class="login-footer-link">
+        Library visitor or student? <a href="LVAMS_terminal.html" target="_blank" rel="noopener">Open Self-Service Attendance Terminal →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF / ADMIN LOGIN VIEW (Shown when an Administrator exists and user is not authenticated) -->
+  <section id="loginView" class="login-wrap" style="display: none;" aria-label="Staff and Administrator Login">
+    <div class="login-card">
+      <h2 class="login-title">Staff &amp; Admin Login</h2>
+      <p class="login-subtitle">Authorized library personnel only. Please sign in to access the LVAMS dashboard.</p>
+
+      <form id="staffLoginForm" onsubmit="return false;">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="staffUsernameInput">Username</label>
+          <input type="text" id="staffUsernameInput" placeholder="Enter your username" autocomplete="username">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="staffPasswordInput">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="staffPasswordInput" class="input-with-toggle" placeholder="Enter password" autocomplete="current-password">
+            <button type="button" id="toggleStaffPinBtn" class="toggle-pin-btn" aria-label="Show or hide password">Show</button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" id="btnStaffLogin" class="btn btn-lg btn-primary" style="flex: 1; min-width: 180px;">Login to Dashboard</button>
+          <button type="button" id="btnClearLoginFields" class="btn btn-lg btn-secondary">Clear Fields</button>
+        </div>
+      </form>
+
+      <div id="loginError" class="status-msg error" role="alert" aria-live="polite"></div>
+
+      <div class="sample-hint">
+        <em>Academic Prototype Notice: Browser localStorage authentication is for prototype demonstration only and is not production-ready security. Staff accounts can only be created by an authenticated Administrator.</em>
+      </div>
+
+      <div class="login-footer-link">
+        <div style="margin-bottom: 10px;">
+          <button type="button" id="btnOpenAdminRecovery" class="btn btn-sm btn-secondary">Can't access the Administrator account? Register a replacement</button>
+        </div>
+        Library visitor or student? <a href="LVAMS_terminal.html" target="_blank" rel="noopener">Open Self-Service Attendance Terminal →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMINISTRATOR ACCESS RECOVERY / REPLACEMENT REGISTRATION -->
+  <section id="adminRecoveryView" class="login-wrap" style="display: none;" aria-label="Administrator Account Recovery">
+    <div class="login-card">
+      <h2 class="login-title">Administrator Account Recovery</h2>
+      <p class="login-subtitle">Use this controlled recovery screen only when the existing Administrator account cannot be accessed. This creates a replacement Administrator account without deleting library users, attendance records, visits, or reports.</p>
+      <div class="role-notice show" style="display:block;">
+        <strong>Prototype recovery safeguard:</strong> Existing Administrator accounts will be deactivated. Other Library Staff accounts and all library records will be preserved. This browser-only recovery is for academic demonstration, not production security.
+      </div>
+      <form id="adminRecoveryForm" onsubmit="return false;">
+        <div class="form-group" style="margin-bottom: 14px;"><label for="recoveryAdminId">New Staff ID</label><input type="text" id="recoveryAdminId" placeholder="Enter new Administrator Staff ID" autocomplete="off"></div>
+        <div class="form-group" style="margin-bottom: 14px;"><label for="recoveryAdminName">Full Name</label><input type="text" id="recoveryAdminName" placeholder="Enter full name" autocomplete="name"></div>
+        <div class="form-group" style="margin-bottom: 14px;"><label for="recoveryAdminUsername">New Username</label><input type="text" id="recoveryAdminUsername" placeholder="Choose a username" autocomplete="username"></div>
+        <div class="form-group" style="margin-bottom: 14px;"><label for="recoveryAdminPassword">New Password</label><input type="password" id="recoveryAdminPassword" placeholder="Create a password" autocomplete="new-password"></div>
+        <div class="form-group" style="margin-bottom: 14px;"><label for="recoveryAdminConfirmPassword">Confirm Password</label><input type="password" id="recoveryAdminConfirmPassword" placeholder="Re-enter password" autocomplete="new-password"></div>
+        <div class="form-group" style="margin-bottom: 20px;"><label for="recoveryConfirmPhrase">Type RESET ADMIN ACCESS to confirm</label><input type="text" id="recoveryConfirmPhrase" placeholder="RESET ADMIN ACCESS" autocomplete="off"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btnCompleteAdminRecovery" class="btn btn-lg btn-primary" style="flex:1;">Create Replacement Administrator</button>
+          <button type="button" id="btnCancelAdminRecovery" class="btn btn-lg btn-secondary">Back to Login</button>
+        </div>
+      </form>
+      <div id="recoveryStatus" class="status-msg error" role="alert" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- PROTECTED DASHBOARD VIEW (Hidden until staff/admin authenticates) -->
+  <main id="dashboardView" class="container" style="display: none;">
+    <!-- Navigation Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="LVAMS Sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="record">1. Record</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="visits">2. Visits</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="report">3. Report</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="users">4. Users &amp; Backup</button>
+      <button class="tab-btn admin-only-tab" id="tabBtnStaff" role="tab" aria-selected="false" data-tab="staff">5. Staff Accounts</button>
+      <button class="tab-btn admin-only-tab" id="tabBtnLogs" role="tab" aria-selected="false" data-tab="logs">6. Activity Logs</button>
+      <button class="tab-btn admin-only-tab" id="tabBtnArchive" role="tab" aria-selected="false" data-tab="archive">7. Archive &amp; History</button>
+    </nav>
+
+    <!-- TAB 1: RECORD ENTRY / EXIT -->
+    <section id="tab-record" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title">Record Library Entry or Exit</h2>
+        <p class="card-desc">Enter your College ID number and 4-digit PIN, then tap Entry or Exit.</p>
+
+        <form id="recordForm" onsubmit="return false;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="recIdInput">ID Number</label>
+              <input type="text" id="recIdInput" placeholder="e.g. 2026-0001" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="recPinInput">PIN</label>
+              <input type="password" id="recPinInput" placeholder="Enter PIN" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="btnEntry" class="btn btn-xl btn-entry">Entry (Check In)</button>
+            <button type="button" id="btnExit" class="btn btn-xl btn-exit">Exit (Check Out)</button>
+          </div>
+        </form>
+
+        <div id="recordStatus" class="status-msg" role="status" aria-live="polite"></div>
+
+        <div class="sample-hint">
+          <strong>Sample IDs for testing (all PINs: <code>1234</code>):</strong>
+          <code>2026-0001</code> (Student, Active),
+          <code>2026-0002</code> (Student, Active),
+          <code>2026-0004</code> (Faculty, Active),
+          <code>2026-0006</code> (Employee, Active),
+          <code>2026-0007</code> (Visitor, Active),
+          <code>2026-0008</code> (Student, Inactive).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Last 5 Records</h2>
+        <p class="card-desc">Most recent check-ins and check-outs at the entrance.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>ID Number</th>
+                <th>Category</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentVisitsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALL VISITS -->
+    <section id="tab-visits" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title">All Library Visits</h2>
+        <p class="card-desc">Search by visitor name or ID number, or filter by category.</p>
+
+        <div class="toolbar">
+          <div class="form-group">
+            <label for="visitSearch">Search Name or ID</label>
+            <input type="text" id="visitSearch" placeholder="Type a name or ID number...">
+          </div>
+          <div class="form-group">
+            <label for="visitCategoryFilter">Category Filter</label>
+            <select id="visitCategoryFilter">
+              <option value="All">All Categories</option>
+              <option value="Student">Student</option>
+              <option value="Faculty">Faculty</option>
+              <option value="Employee">Employee</option>
+              <option value="Visitor">Visitor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>ID Number</th>
+                <th>Category</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody id="allVisitsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY REPORT -->
+    <section id="tab-report" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title">Attendance Reports</h2>
+        <p class="card-desc">Choose a reporting period to view total visits and attendance counts by category.</p>
+
+        <div class="report-controls">
+          <div class="form-group">
+            <label for="reportPeriod">Report Period</label>
+            <select id="reportPeriod">
+              <option value="daily">Daily</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="yearly">Yearly</option>
+              <option value="custom">Custom Date Range</option>
+            </select>
+          </div>
+          <div class="form-group report-period-field" id="reportDateGroup">
+            <label for="reportDate">Report Date</label>
+            <input type="date" id="reportDate">
+          </div>
+          <div class="form-group report-period-field" id="reportMonthGroup" style="display:none;">
+            <label for="reportMonth">Report Month</label>
+            <input type="month" id="reportMonth">
+          </div>
+          <div class="form-group report-period-field" id="reportQuarterGroup" style="display:none;">
+            <label for="reportQuarter">Quarter</label>
+            <select id="reportQuarter">
+              <option value="1">Q1 (January–March)</option>
+              <option value="2">Q2 (April–June)</option>
+              <option value="3">Q3 (July–September)</option>
+              <option value="4">Q4 (October–December)</option>
+            </select>
+          </div>
+          <div class="form-group report-period-field" id="reportQuarterYearGroup" style="display:none;">
+            <label for="reportQuarterYear">Year</label>
+            <input type="number" id="reportQuarterYear" min="2000" max="2100" step="1">
+          </div>
+          <div class="form-group report-period-field" id="reportYearGroup" style="display:none;">
+            <label for="reportYear">Report Year</label>
+            <input type="number" id="reportYear" min="2000" max="2100" step="1">
+          </div>
+          <div class="form-group report-period-field" id="reportFromGroup" style="display:none;">
+            <label for="reportFrom">From Date</label>
+            <input type="date" id="reportFrom">
+          </div>
+          <div class="form-group report-period-field" id="reportToGroup" style="display:none;">
+            <label for="reportTo">To Date</label>
+            <input type="date" id="reportTo">
+          </div>
+          <button type="button" id="btnTodayReport" class="btn btn-lg btn-secondary">Jump to Today</button>
+        </div>
+        <p class="card-desc" id="reportPeriodSummary" aria-live="polite"></p>
+
+        <div class="stats-grid" id="reportStatsGrid">
+          <div class="stat-box stat-total">
+            <div class="stat-label">Total Visitors</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Student</div>
+            <div class="stat-value" id="statStudent">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Faculty</div>
+            <div class="stat-value" id="statFaculty">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Employee</div>
+            <div class="stat-value" id="statEmployee">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Visitor</div>
+            <div class="stat-value" id="statVisitor">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: USERS & BACKUP -->
+    <section id="tab-users" class="tab-panel" role="tabpanel">
+      <div id="staffRoleNotice" class="role-notice" role="status">
+        Signed in as <strong>Library Staff</strong>: You can register and manage ordinary library user accounts, record attendance, and view reports. System backups, clearing all visit records, and staff account administration require an <strong>Administrator</strong> role.
+      </div>
+
+      <div class="card" id="addUserCard">
+        <h2 class="card-title">Add New Library User</h2>
+        <p class="card-desc">Register a new ordinary library user (Student, Faculty, Employee, or Visitor). PINs are hashed with SHA-256 before saving.</p>
+
+        <form id="addUserForm" onsubmit="return false;">
+          <input type="hidden" id="editingUserOriginalId" value="">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="newUserId">ID Number</label>
+              <input type="text" id="newUserId" placeholder="e.g. 2026-0009">
+            </div>
+            <div class="form-group">
+              <label for="newUserName">Full Name</label>
+              <input type="text" id="newUserName" placeholder="e.g. Jordan Taylor">
+            </div>
+            <div class="form-group">
+              <label for="newUserCategory">Category</label>
+              <select id="newUserCategory">
+                <option value="Student">Student</option>
+                <option value="Faculty">Faculty</option>
+                <option value="Employee">Employee</option>
+                <option value="Visitor">Visitor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newUserPin">PIN</label>
+              <input type="password" id="newUserPin" placeholder="Enter PIN (e.g. 4+ digits)">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btnAddUser" class="btn btn-lg btn-primary">Add User</button>
+            <button type="button" id="btnCancelEditUser" class="btn btn-lg btn-secondary" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div id="userStatus" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card admin-only-card" id="backupCard">
+        <h2 class="card-title">Data Backup &amp; System Maintenance (Administrator Only)</h2>
+        <p class="card-desc">Export all library users and visit records as a JSON file, restore from a saved backup, or clear visit records.</p>
+
+        <div class="backup-actions">
+          <button type="button" id="btnExportJson" class="btn btn-lg btn-primary">Export JSON Backup</button>
+          <button type="button" id="btnImportJson" class="btn btn-lg btn-secondary">Import JSON Backup</button>
+          <button type="button" id="btnClearVisits" class="btn btn-lg btn-danger">Clear All Visit Records</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+        </div>
+
+        <div id="backupStatus" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Registered Library Users (<span id="userCount">0</span>)</h2>
+        <p class="card-desc">Ordinary library user accounts stored in <code>lvams_users_v1</code>. PINs are stored as SHA-256 hashes and are never displayed.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Number</th>
+                <th>Full Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STAFF ACCOUNT REGISTRATION & MANAGEMENT (ADMINISTRATOR ONLY) -->
+    <section id="tab-staff" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title" id="staffFormTitle">Register Staff Account</h2>
+        <p class="card-desc">Administrator-only: register or edit staff accounts. Passwords use salted SHA-256 hashing and are stored separately from ordinary library users. <em>(Prototype-level browser localStorage security.)</em></p>
+
+        <form id="staffManageForm" onsubmit="return false;">
+          <input type="hidden" id="editingStaffOriginalId" value>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="newStaffId">Staff ID</label>
+              <input type="text" id="newStaffId" placeholder="e.g. ASU-STAFF-003">
+            </div>
+            <div class="form-group">
+              <label for="newStaffName">Full Name</label>
+              <input type="text" id="newStaffName" placeholder="e.g. Maria Santos">
+            </div>
+            <div class="form-group">
+              <label for="newStaffUsername">Username</label>
+              <input type="text" id="newStaffUsername" placeholder="e.g. msantos" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="newStaffRole">Assigned Role</label>
+              <select id="newStaffRole">
+                <option value="Library Staff">Library Staff</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newStaffAttendancePin">Attendance PIN (4 digits)</label>
+              <input type="password" id="newStaffAttendancePin" placeholder="Set or reset attendance PIN" inputmode="numeric" maxlength="4" autocomplete="off">
+              <small style="color:var(--text-muted);">Separate from the dashboard password. Leave blank when editing to keep the current PIN.</small>
+            </div>
+            <div class="form-group">
+              <label for="newStaffPassword">Password <span id="staffPwOptionalHint" style="font-weight:400; color:var(--text-muted); font-size:13px;"></span></label>
+              <div class="input-wrap">
+                <input type="password" id="newStaffPassword" class="input-with-toggle" placeholder="Enter staff password" autocomplete="new-password">
+                <button type="button" id="toggleNewStaffPwBtn" class="toggle-pin-btn" aria-label="Show or hide staff password">Show</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="newStaffConfirmPassword">Confirm Password</label>
+              <input type="password" id="newStaffConfirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label for="newStaffStatus">Account Status</label>
+              <select id="newStaffStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="button" id="btnSaveStaff" class="btn btn-lg btn-primary">Register Staff Account</button>
+            <button type="button" id="btnCancelEditStaff" class="btn btn-lg btn-secondary" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div id="staffStatus" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Registered Staff Accounts (<span id="staffCount">0</span>)</h2>
+        <p class="card-desc">Search by name, Staff ID, or username. The last active Administrator cannot be deactivated or demoted.</p>
+
+        <div class="form-group" style="margin-bottom: 16px; max-width: 440px;">
+          <label for="staffSearch">Search Staff</label>
+          <input type="text" id="staffSearch" placeholder="Search by name, Staff ID, or username...">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff ID</th>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Assigned Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 6: ACTIVITY LOGS (ADMINISTRATOR ONLY, READ-ONLY) -->
+    <section id="tab-logs" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title">System Activity Logs (<span id="logsCount">0</span>)</h2>
+        <p class="card-desc">Read-only audit trail of administrative and staff actions stored separately in <code>lvams_activity_logs_v1</code>. Logs cannot be edited or deleted from the dashboard.</p>
+
+        <div class="toolbar" style="grid-template-columns: 2fr 1fr auto; align-items: end;">
+          <div class="form-group">
+            <label for="logSearch">Search Logs</label>
+            <input type="text" id="logSearch" placeholder="Search Staff ID, username, action, target, or result...">
+          </div>
+          <div class="form-group">
+            <label for="logDateFilter">Filter by Date</label>
+            <input type="date" id="logDateFilter">
+          </div>
+          <button type="button" id="btnClearLogDate" class="btn btn-lg btn-secondary">All Dates</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Staff ID</th>
+                <th>Username</th>
+                <th>Action Performed</th>
+                <th>Affected Record / User</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="activityLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: ARCHIVE AND CLEAR HISTORY (ADMINISTRATOR ONLY) -->
+    <section id="tab-archive" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title">Active Attendance Records — Select to Archive (<span id="archiveActiveCount">0</span>)</h2>
+        <p class="card-desc">Search and filter active attendance records by date range, then select records to move into the archive. Existing records are never deleted automatically.</p>
+
+        <div class="form-grid" style="grid-template-columns: 2fr 1fr 1fr; margin-bottom: 14px;">
+          <div class="form-group">
+            <label for="archiveActiveSearch">Search Active Records</label>
+            <input type="text" id="archiveActiveSearch" placeholder="Search name, ID number, or category...">
+          </div>
+          <div class="form-group">
+            <label for="archiveActiveFrom">From Date</label>
+            <input type="date" id="archiveActiveFrom">
+          </div>
+          <div class="form-group">
+            <label for="archiveActiveTo">To Date</label>
+            <input type="date" id="archiveActiveTo">
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <button type="button" id="btnArchiveSelected" class="btn btn-lg btn-primary">Archive Selected Records</button>
+          <button type="button" id="btnResetActiveArchiveFilters" class="btn btn-lg btn-secondary">Reset Filters</button>
+        </div>
+
+        <div id="archiveStatus" class="status-msg" role="status" aria-live="polite" style="margin-bottom: 16px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px;"><input type="checkbox" id="selectAllActiveArchive" aria-label="Select all active records"></th>
+                <th>Date</th>
+                <th>Name</th>
+                <th>ID Number</th>
+                <th>Category</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+              </tr>
+            </thead>
+            <tbody id="archiveActiveBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Archived Attendance Records (<span id="archiveStoredCount">0</span>)</h2>
+        <p class="card-desc">View archived attendance history, restore selected records back to active visits, or permanently delete selected archived records (confirmation required).</p>
+
+        <div class="form-grid" style="grid-template-columns: 2fr 1fr 1fr; margin-bottom: 14px;">
+          <div class="form-group">
+            <label for="archiveStoredSearch">Search Archived Records</label>
+            <input type="text" id="archiveStoredSearch" placeholder="Search name, ID number, or category...">
+          </div>
+          <div class="form-group">
+            <label for="archiveStoredFrom">From Date</label>
+            <input type="date" id="archiveStoredFrom">
+          </div>
+          <div class="form-group">
+            <label for="archiveStoredTo">To Date</label>
+            <input type="date" id="archiveStoredTo">
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <button type="button" id="btnRestoreArchived" class="btn btn-lg btn-primary">Restore Selected</button>
+          <button type="button" id="btnDeleteArchived" class="btn btn-lg btn-danger">Permanently Delete Selected</button>
+          <button type="button" id="btnResetStoredArchiveFilters" class="btn btn-lg btn-secondary">Reset Filters</button>
+        </div>
+
+        <div id="archivedManageStatus" class="status-msg" role="status" aria-live="polite" style="margin-bottom: 16px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px;"><input type="checkbox" id="selectAllStoredArchive" aria-label="Select all archived records"></th>
+                <th>Date</th>
+                <th>Name</th>
+                <th>ID Number</th>
+                <th>Category</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Archived At</th>
+              </tr>
+            </thead>
+            <tbody id="archiveStoredBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       LVAMS Prototype - Offline Single-File Logic
+       Uses localStorage for persistence and Web Crypto API for SHA-256 PINs.
+       ========================================================================= */
+
+    const STORAGE_KEYS = {
+      USERS: "lvams_users_v1",
+      VISITS: "lvams_visits_v1",
+      STAFF: "lvams_staff_v1",
+      STAFF_SESSION: "lvams_staff_session_v1",
+      ACTIVITY_LOGS: "lvams_activity_logs_v1",
+      ARCHIVED_VISITS: "lvams_archived_visits_v1"
+    };
+
+    function loadStaffAccounts() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.STAFF)) || [];
+        return list.map((s) => ({
+          ...s,
+          username: s.username || s.staffId
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function saveStaffAccounts(staffList) {
+      localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(staffList));
+    }
+
+    function loadActivityLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVITY_LOGS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    // Append an immutable activity log entry (newest-first on display)
+    function recordActivityLog({ staffId, username, action, target = "—", result = "Success" }) {
+      const session = getStaffSession();
+      const now = new Date();
+      const entry = {
+        id: "log-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        staffId: staffId || (session ? session.staffId : "SYSTEM"),
+        username: username || (session ? session.username : "system"),
+        action,
+        target,
+        result,
+        date: toLocalDateStr(now),
+        timestamp: now.toISOString()
+      };
+      const logs = loadActivityLogs();
+      logs.push(entry);
+      localStorage.setItem(STORAGE_KEYS.ACTIVITY_LOGS, JSON.stringify(logs));
+    }
+
+    function loadArchivedVisits() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.ARCHIVED_VISITS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveArchivedVisits(archivedList) {
+      localStorage.setItem(STORAGE_KEYS.ARCHIVED_VISITS, JSON.stringify(archivedList));
+    }
+
+    function generateSaltHex(byteLength = 16) {
+      const bytes = new Uint8Array(byteLength);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function hashSaltedPassword(salt, password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`${salt}:${password}`);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function verifyStaffPassword(staff, password) {
+      if (staff.salt && staff.passwordHash) {
+        const computed = await hashSaltedPassword(staff.salt, password);
+        return computed === staff.passwordHash;
+      }
+      // Legacy fallback if an older unsalted staff record exists
+      if (staff.pinHash) {
+        const computed = await hashPin(password);
+        return computed === staff.pinHash;
+      }
+      return false;
+    }
+
+    function getStaffSession() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEYS.STAFF_SESSION);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.staffId || !parsed.username || !parsed.role) return null;
+
+        // A saved browser session is valid only while the matching staff account
+        // still exists, is active, and has the same role and username.
+        const currentAccount = loadStaffAccounts().find((staff) =>
+          String(staff.staffId || "").toLowerCase() === String(parsed.staffId).toLowerCase() &&
+          String(staff.username || "").toLowerCase() === String(parsed.username).toLowerCase() &&
+          staff.role === parsed.role &&
+          staff.status === "active"
+        );
+
+        if (!currentAccount) {
+          sessionStorage.removeItem(STORAGE_KEYS.STAFF_SESSION);
+          return null;
+        }
+
+        return {
+          staffId: currentAccount.staffId,
+          username: currentAccount.username,
+          fullName: currentAccount.fullName,
+          role: currentAccount.role,
+          loginAt: parsed.loginAt || null
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function setStaffSession(sessionObj) {
+      sessionStorage.setItem(STORAGE_KEYS.STAFF_SESSION, JSON.stringify(sessionObj));
+    }
+
+    function clearStaffSession() {
+      sessionStorage.removeItem(STORAGE_KEYS.STAFF_SESSION);
+    }
+
+    function isAdministrator() {
+      const session = getStaffSession();
+      return session !== null && session.role === "Administrator";
+    }
+
+    function requireStaffSession() {
+      const session = getStaffSession();
+      if (!session) {
+        applyAuthUI();
+        return false;
+      }
+      return true;
+    }
+
+    // Validate that a staff record is a complete, usable, active Administrator account
+    function isValidAdministratorRecord(s) {
+      return Boolean(
+        s &&
+        typeof s === "object" &&
+        s.role === "Administrator" &&
+        s.status === "active" &&
+        s.staffId && String(s.staffId).trim() &&
+        s.username && String(s.username).trim() &&
+        ((s.passwordHash && s.salt) || s.pinHash)
+      );
+    }
+
+    // Check actual saved staff records to determine whether a valid Administrator exists
+    function hasAdministratorAccount() {
+      return loadStaffAccounts().some(isValidAdministratorRecord);
+    }
+
+    // Hash a plaintext PIN string into a lowercase SHA-256 hex digest
+    async function hashPin(pin) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(pin);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Format a Date object as local YYYY-MM-DD
+    function toLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // Format an ISO timestamp for readable display
+    function formatDateTime(isoStr) {
+      if (!isoStr) return "—";
+      const d = new Date(isoStr);
+      return d.toLocaleString([], {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // Calculate human-readable duration between two ISO timestamps
+    function formatDuration(timeInIso, timeOutIso) {
+      if (!timeOutIso) return "Inside";
+      const diffMs = Math.max(0, new Date(timeOutIso) - new Date(timeInIso));
+      const totalMins = Math.floor(diffMs / 60000);
+      const hours = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      if (hours > 0) return `${hours}h ${mins}m`;
+      return `${mins}m`;
+    }
+
+    // Read & write helpers for localStorage
+    function loadUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    }
+
+    async function normalizeUsers() {
+  const users = loadUsers();
+
+  const normalizedUsers = await Promise.all(
+    users.map(async (user) => {
+      let pinHash = user.pinHash || "";
+
+      if (!pinHash && user.pin) {
+        pinHash = await hashPin(String(user.pin));
+      }
+
+      const { id, name, pin, ...remaining } = user;
+
+      return {
+        ...remaining,
+        idNumber: user.idNumber || id || "",
+        fullName: user.fullName || name || "",
+        pinHash,
+        status: user.status || "active"
+      };
+    })
+  );
+
+  saveUsers(normalizedUsers);
+}
+
+    function loadVisits() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.VISITS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveVisits(visits) {
+      localStorage.setItem(STORAGE_KEYS.VISITS, JSON.stringify(visits));
+    }
+
+    // Pre-load 8 FAKE sample users and a few sample visits if localStorage is empty
+    async function seedSampleDataIfEmpty() {
+      if (localStorage.getItem(STORAGE_KEYS.USERS) !== null) return;
+
+      const defaultPinHash = await hashPin("1234");
+      const sampleUsers = [
+        { idNumber: "2026-0001", fullName: "Alex Mercer", category: "Student", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0002", fullName: "Priya Nair", category: "Student", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0003", fullName: "Mateo Silva", category: "Student", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0004", fullName: "Dr. Hannah Okafor", category: "Faculty", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0005", fullName: "Prof. Devon Brooks", category: "Faculty", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0006", fullName: "Mei-Ling Zhou", category: "Employee", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0007", fullName: "Lucas Lindqvist", category: "Visitor", status: "active", pinHash: defaultPinHash },
+        { idNumber: "2026-0008", fullName: "Nadia Kowalski", category: "Student", status: "inactive", pinHash: defaultPinHash }
+      ];
+      saveUsers(sampleUsers);
+
+      // Seed 3 sample visits for today so tables and reports show realistic initial data
+      if (localStorage.getItem(STORAGE_KEYS.VISITS) === null) {
+        const now = new Date();
+        const todayStr = toLocalDateStr(now);
+        const twoHoursAgo = new Date(now.getTime() - 120 * 60000);
+        const oneHourAgo = new Date(now.getTime() - 60 * 60000);
+        const fortyMinsAgo = new Date(now.getTime() - 40 * 60000);
+
+        const sampleVisits = [
+          {
+            id: "v-sample-1",
+            userId: "2026-0002",
+            fullName: "Priya Nair",
+            category: "Student",
+            date: todayStr,
+            timeIn: twoHoursAgo.toISOString(),
+            timeOut: oneHourAgo.toISOString()
+          },
+          {
+            id: "v-sample-2",
+            userId: "2026-0004",
+            fullName: "Dr. Hannah Okafor",
+            category: "Faculty",
+            date: todayStr,
+            timeIn: fortyMinsAgo.toISOString(),
+            timeOut: null
+          }
+        ];
+        saveVisits(sampleVisits);
+      }
+    }
+
+    // Show a styled feedback message inside a target element
+    function showStatus(el, type, message) {
+      el.className = `status-msg show ${type}`;
+      el.textContent = message;
+    }
+
+    // Escape HTML to prevent injection when rendering user-supplied strings
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* =========================================================================
+       UI Rendering Functions
+       ========================================================================= */
+
+    function renderRecentVisits() {
+      const tbody = document.getElementById("recentVisitsBody");
+      const visits = loadVisits().slice().sort((a, b) => new Date(b.timeIn) - new Date(a.timeIn)).slice(0, 5);
+
+      if (visits.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No visit records yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = visits.map((v) => {
+        const isOpen = !v.timeOut;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(v.fullName)}</strong></td>
+            <td>${escapeHtml(v.userId)}</td>
+            <td>${escapeHtml(v.category)}</td>
+            <td>${formatDateTime(v.timeIn)}</td>
+            <td>${formatDateTime(v.timeOut)}</td>
+            <td><span class="badge ${isOpen ? "badge-inside" : "badge-completed"}">${isOpen ? "Inside" : "Exited"}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAllVisits() {
+      const tbody = document.getElementById("allVisitsBody");
+      const query = document.getElementById("visitSearch").value.trim().toLowerCase();
+      const catFilter = document.getElementById("visitCategoryFilter").value;
+
+      const visits = loadVisits()
+        .slice()
+        .sort((a, b) => new Date(b.timeIn) - new Date(a.timeIn))
+        .filter((v) => {
+          const matchesCat = catFilter === "All" || v.category === catFilter;
+          const matchesQuery =
+            !query ||
+            v.fullName.toLowerCase().includes(query) ||
+            v.userId.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+      if (visits.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No matching visits found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = visits.map((v) => `
+        <tr>
+          <td><strong>${escapeHtml(v.fullName)}</strong></td>
+          <td>${escapeHtml(v.userId)}</td>
+          <td>${escapeHtml(v.category)}</td>
+          <td>${formatDateTime(v.timeIn)}</td>
+          <td>${formatDateTime(v.timeOut)}</td>
+          <td>${v.timeOut ? formatDuration(v.timeIn, v.timeOut) : '<span class="badge badge-inside">Inside</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    function updateReportPeriodFields() {
+      const period = document.getElementById("reportPeriod").value;
+      const fieldGroups = {
+        daily: ["reportDateGroup"],
+        monthly: ["reportMonthGroup"],
+        quarterly: ["reportQuarterGroup", "reportQuarterYearGroup"],
+        yearly: ["reportYearGroup"],
+        custom: ["reportFromGroup", "reportToGroup"]
+      };
+      document.querySelectorAll(".report-period-field").forEach((group) => {
+        group.style.display = "none";
+      });
+      (fieldGroups[period] || []).forEach((id) => {
+        document.getElementById(id).style.display = "block";
+      });
+      document.getElementById("btnTodayReport").style.display = period === "daily" ? "inline-flex" : "none";
+      renderReport();
+    }
+
+    function renderReport() {
+      const period = document.getElementById("reportPeriod").value;
+      const today = new Date();
+      let startDate = "";
+      let endDate = "";
+      let summary = "";
+
+      if (period === "daily") {
+        startDate = document.getElementById("reportDate").value;
+        endDate = startDate;
+        summary = startDate ? `Daily attendance for ${startDate}` : "Select a date to view the report.";
+      } else if (period === "monthly") {
+        const month = document.getElementById("reportMonth").value;
+        if (month) {
+          startDate = `${month}-01`;
+          const [year, monthNumber] = month.split("-").map(Number);
+          endDate = toLocalDateStr(new Date(year, monthNumber, 0));
+          summary = `Monthly attendance: ${new Date(year, monthNumber - 1, 1).toLocaleDateString([], { month: "long", year: "numeric" })}`;
+        }
+      } else if (period === "quarterly") {
+        const quarter = Number(document.getElementById("reportQuarter").value);
+        const year = Number(document.getElementById("reportQuarterYear").value);
+        if (Number.isInteger(year) && year >= 2000 && year <= 2100) {
+          const firstMonth = (quarter - 1) * 3;
+          startDate = toLocalDateStr(new Date(year, firstMonth, 1));
+          endDate = toLocalDateStr(new Date(year, firstMonth + 3, 0));
+          summary = `Quarterly attendance: Q${quarter} ${year} (${startDate} to ${endDate})`;
+        }
+      } else if (period === "yearly") {
+        const year = Number(document.getElementById("reportYear").value);
+        if (Number.isInteger(year) && year >= 2000 && year <= 2100) {
+          startDate = `${year}-01-01`;
+          endDate = `${year}-12-31`;
+          summary = `Yearly attendance: ${year}`;
+        }
+      } else if (period === "custom") {
+        startDate = document.getElementById("reportFrom").value;
+        endDate = document.getElementById("reportTo").value;
+        if (startDate && endDate && startDate <= endDate) {
+          summary = `Custom attendance report: ${startDate} to ${endDate}`;
+        } else if (startDate && endDate) {
+          summary = "The From Date must be earlier than or equal to the To Date.";
+        } else {
+          summary = "Select both a From Date and To Date.";
+        }
+      }
+
+      const validRange = startDate && endDate && startDate <= endDate;
+      const visits = validRange
+        ? loadVisits().filter((v) => typeof v.date === "string" && v.date >= startDate && v.date <= endDate)
+        : [];
+
+      const counts = { Student: 0, Faculty: 0, Employee: 0, Visitor: 0 };
+      visits.forEach((v) => {
+        if (Object.prototype.hasOwnProperty.call(counts, v.category)) {
+          counts[v.category] += 1;
+        }
+      });
+
+      document.getElementById("reportPeriodSummary").textContent = summary;
+      document.getElementById("statTotal").textContent = visits.length;
+      document.getElementById("statStudent").textContent = counts.Student;
+      document.getElementById("statFaculty").textContent = counts.Faculty;
+      document.getElementById("statEmployee").textContent = counts.Employee;
+      document.getElementById("statVisitor").textContent = counts.Visitor;
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById("usersTableBody");
+      const users = loadUsers();
+      const canManageUsers = !!getStaffSession();
+      document.getElementById("userCount").textContent = users.length;
+
+      if (users.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No users registered.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = users.map((u) => `
+        <tr>
+          <td><strong>${escapeHtml(u.idNumber)}</strong></td>
+          <td>${escapeHtml(u.fullName)}</td>
+          <td>${escapeHtml(u.category)}</td>
+          <td><span class="badge ${u.status === "active" ? "badge-active" : "badge-inactive"}">${u.status === "active" ? "Active" : "Inactive"}</span></td>
+          <td>
+            ${canManageUsers
+              ? `<button type="button" class="btn btn-sm btn-secondary" data-edit-user="${escapeHtml(u.idNumber)}">Edit</button>
+                 <button type="button" class="btn btn-sm btn-secondary" data-toggle-user="${escapeHtml(u.idNumber)}">${u.status === "active" ? "Set Inactive" : "Set Active"}</button>
+                 <button type="button" class="btn btn-sm btn-danger" data-delete-user="${escapeHtml(u.idNumber)}">Delete</button>`
+              : `<span style="color: var(--text-muted); font-size: 13px;">Sign in required</span>`
+            }
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderStaffTable() {
+      const tbody = document.getElementById("staffTableBody");
+      const countEl = document.getElementById("staffCount");
+      if (!tbody) return;
+
+      const searchEl = document.getElementById("staffSearch");
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : "";
+      const allStaff = loadStaffAccounts();
+      if (countEl) countEl.textContent = allStaff.length;
+
+      const filtered = allStaff.filter((s) => {
+        if (!query) return true;
+        return (
+          s.fullName.toLowerCase().includes(query) ||
+          s.staffId.toLowerCase().includes(query) ||
+          (s.username || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No matching staff accounts found.</td></tr>`;
+        return;
+      }
+
+      const session = getStaffSession();
+      tbody.innerHTML = filtered.map((s) => {
+        const isSelf = session && session.staffId === s.staffId;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.staffId)}</strong></td>
+            <td>${escapeHtml(s.fullName)}</td>
+            <td><code>${escapeHtml(s.username)}</code></td>
+            <td>${escapeHtml(s.role)}</td>
+            <td><span class="badge ${s.status === "active" ? "badge-active" : "badge-inactive"}">${s.status === "active" ? "Active" : "Inactive"}</span></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-secondary" data-edit-staff="${escapeHtml(s.staffId)}">Edit</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-toggle-staff="${escapeHtml(s.staffId)}">
+                ${s.status === "active" ? "Deactivate" : "Activate"}
+              </button>
+              ${isSelf
+                ? `<span style="color:var(--text-muted); font-size:12px; align-self:center;">(You)</span>`
+                : `<button type="button" class="btn btn-sm btn-danger" data-delete-staff="${escapeHtml(s.staffId)}">Delete</button>`}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderActivityLogs() {
+      const tbody = document.getElementById("activityLogsBody");
+      const countEl = document.getElementById("logsCount");
+      if (!tbody || !isAdministrator()) return;
+
+      const query = (document.getElementById("logSearch")?.value || "").trim().toLowerCase();
+      const dateFilter = document.getElementById("logDateFilter")?.value || "";
+      const allLogs = loadActivityLogs().slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      if (countEl) countEl.textContent = allLogs.length;
+
+      const filtered = allLogs.filter((l) => {
+        const matchesDate = !dateFilter || l.date === dateFilter;
+        const matchesQuery =
+          !query ||
+          (l.staffId || "").toLowerCase().includes(query) ||
+          (l.username || "").toLowerCase().includes(query) ||
+          (l.action || "").toLowerCase().includes(query) ||
+          (l.target || "").toLowerCase().includes(query) ||
+          (l.result || "").toLowerCase().includes(query);
+        return matchesDate && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No matching activity logs found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((l) => {
+        const badgeClass =
+          l.result === "Success" ? "badge-active" :
+          l.result === "Failed" || l.result === "Blocked" ? "badge-inactive" :
+          "badge-completed";
+        return `
+          <tr>
+            <td>${formatDateTime(l.timestamp)}</td>
+            <td><strong>${escapeHtml(l.staffId)}</strong></td>
+            <td><code>${escapeHtml(l.username)}</code></td>
+            <td>${escapeHtml(l.action)}</td>
+            <td>${escapeHtml(l.target)}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(l.result)}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderArchiveActiveTable() {
+      const tbody = document.getElementById("archiveActiveBody");
+      const countEl = document.getElementById("archiveActiveCount");
+      if (!tbody || !isAdministrator()) return;
+
+      const query = (document.getElementById("archiveActiveSearch")?.value || "").trim().toLowerCase();
+      const fromDate = document.getElementById("archiveActiveFrom")?.value || "";
+      const toDate = document.getElementById("archiveActiveTo")?.value || "";
+
+      const visits = loadVisits().slice().sort((a, b) => new Date(b.timeIn) - new Date(a.timeIn));
+      if (countEl) countEl.textContent = visits.length;
+
+      const filtered = visits.filter((v) => {
+        const matchesQuery =
+          !query ||
+          v.fullName.toLowerCase().includes(query) ||
+          v.userId.toLowerCase().includes(query) ||
+          v.category.toLowerCase().includes(query);
+        const matchesFrom = !fromDate || v.date >= fromDate;
+        const matchesTo = !toDate || v.date <= toDate;
+        return matchesQuery && matchesFrom && matchesTo;
+      });
+
+      const selectAll = document.getElementById("selectAllActiveArchive");
+      if (selectAll) selectAll.checked = false;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No active attendance records match the filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((v) => `
+        <tr>
+          <td><input type="checkbox" class="active-archive-cb" value="${escapeHtml(v.id)}" aria-label="Select visit ${escapeHtml(v.id)}" /></td>
+          <td>${escapeHtml(v.date)}</td>
+          <td><strong>${escapeHtml(v.fullName)}</strong></td>
+          <td>${escapeHtml(v.userId)}</td>
+          <td>${escapeHtml(v.category)}</td>
+          <td>${formatDateTime(v.timeIn)}</td>
+          <td>${v.timeOut ? formatDateTime(v.timeOut) : '<span class="badge badge-inside">Inside</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderArchiveStoredTable() {
+      const tbody = document.getElementById("archiveStoredBody");
+      const countEl = document.getElementById("archiveStoredCount");
+      if (!tbody || !isAdministrator()) return;
+
+      const query = (document.getElementById("archiveStoredSearch")?.value || "").trim().toLowerCase();
+      const fromDate = document.getElementById("archiveStoredFrom")?.value || "";
+      const toDate = document.getElementById("archiveStoredTo")?.value || "";
+
+      const archived = loadArchivedVisits().slice().sort((a, b) => new Date(b.timeIn) - new Date(a.timeIn));
+      if (countEl) countEl.textContent = archived.length;
+
+      const filtered = archived.filter((v) => {
+        const matchesQuery =
+          !query ||
+          v.fullName.toLowerCase().includes(query) ||
+          v.userId.toLowerCase().includes(query) ||
+          v.category.toLowerCase().includes(query);
+        const matchesFrom = !fromDate || v.date >= fromDate;
+        const matchesTo = !toDate || v.date <= toDate;
+        return matchesQuery && matchesFrom && matchesTo;
+      });
+
+      const selectAll = document.getElementById("selectAllStoredArchive");
+      if (selectAll) selectAll.checked = false;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No archived attendance records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((v) => `
+        <tr>
+          <td><input type="checkbox" class="stored-archive-cb" value="${escapeHtml(v.id)}" aria-label="Select archived visit ${escapeHtml(v.id)}" /></td>
+          <td>${escapeHtml(v.date)}</td>
+          <td><strong>${escapeHtml(v.fullName)}</strong></td>
+          <td>${escapeHtml(v.userId)}</td>
+          <td>${escapeHtml(v.category)}</td>
+          <td>${formatDateTime(v.timeIn)}</td>
+          <td>${v.timeOut ? formatDateTime(v.timeOut) : "—"}</td>
+          <td>${formatDateTime(v.archivedAt)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function refreshAllViews() {
+      if (!getStaffSession()) return;
+      renderRecentVisits();
+      renderAllVisits();
+      renderReport();
+      renderUsersTable();
+      if (isAdministrator()) {
+        renderStaffTable();
+        renderActivityLogs();
+        renderArchiveActiveTable();
+        renderArchiveStoredTable();
+      }
+    }
+
+    /* =========================================================================
+       Entry & Exit Handlers
+       ========================================================================= */
+
+    async function handleEntry() {
+      const idInput = document.getElementById("recIdInput");
+      const pinInput = document.getElementById("recPinInput");
+      const statusEl = document.getElementById("recordStatus");
+
+      const idNumber = idInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (!idNumber || !pin) {
+        showStatus(statusEl, "error", "Please enter both your ID Number and PIN.");
+        return;
+      }
+
+      const users = loadUsers();
+      const user = users.find((u) =>
+  String(u?.idNumber ?? "").toLowerCase() === idNumber.toLowerCase()
+);
+
+      if (!user) {
+        showStatus(statusEl, "error", `No user found with ID "${idNumber}".`);
+        recordActivityLog({ action: "Attendance Entry", target: `ID ${idNumber}`, result: "Failed" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      if (user.status !== "active") {
+        showStatus(statusEl, "error", `Access denied: ${user.fullName} (${user.idNumber}) is currently inactive.`);
+        recordActivityLog({ action: "Attendance Entry", target: `${user.idNumber} (${user.fullName})`, result: "Blocked" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      const enteredHash = await hashPin(pin);
+      if (enteredHash !== user.pinHash) {
+        showStatus(statusEl, "error", "Incorrect PIN. Please try again.");
+        recordActivityLog({ action: "Attendance Entry", target: `${user.idNumber} (${user.fullName})`, result: "Failed" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      const visits = loadVisits();
+      const openVisit = visits.find((v) =>
+  String(v?.userId ?? "").toLowerCase() === user.idNumber.toLowerCase() && !v.timeOut
+);
+      if (openVisit) {
+        showStatus(
+          statusEl,
+          "warning",
+          `${user.fullName} already has an open visit since ${formatDateTime(openVisit.timeIn)}. No duplicate entry created.`
+        );
+        recordActivityLog({ action: "Attendance Entry", target: `${user.idNumber} (${user.fullName})`, result: "Warning" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      const now = new Date();
+      const newVisit = {
+        id: "v-" + Date.now(),
+        userId: user.idNumber,
+        fullName: user.fullName,
+        category: user.category,
+        date: toLocalDateStr(now),
+        timeIn: now.toISOString(),
+        timeOut: null
+      };
+
+      visits.push(newVisit);
+      saveVisits(visits);
+
+      pinInput.value = "";
+      idInput.value = "";
+      showStatus(statusEl, "success", `Entry recorded for ${user.fullName} (${user.category}) at ${formatDateTime(newVisit.timeIn)}.`);
+      recordActivityLog({ action: "Attendance Entry", target: `${user.idNumber} (${user.fullName})`, result: "Success" });
+      refreshAllViews();
+    }
+
+    async function handleExit() {
+      const idInput = document.getElementById("recIdInput");
+      const pinInput = document.getElementById("recPinInput");
+      const statusEl = document.getElementById("recordStatus");
+
+      const idNumber = idInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (!idNumber || !pin) {
+        showStatus(statusEl, "error", "Please enter both your ID Number and PIN.");
+        return;
+      }
+
+      const users = loadUsers();
+      const user = users.find((u) => u.idNumber.toLowerCase() === idNumber.toLowerCase());
+
+      if (!user) {
+        showStatus(statusEl, "error", `No user found with ID "${idNumber}".`);
+        recordActivityLog({ action: "Attendance Exit", target: `ID ${idNumber}`, result: "Failed" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      const enteredHash = await hashPin(pin);
+      if (enteredHash !== user.pinHash) {
+        showStatus(statusEl, "error", "Incorrect PIN. Please try again.");
+        recordActivityLog({ action: "Attendance Exit", target: `${user.idNumber} (${user.fullName})`, result: "Failed" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      const visits = loadVisits();
+      const openVisit = visits.find((v) => v.userId.toLowerCase() === user.idNumber.toLowerCase() && !v.timeOut);
+
+      if (!openVisit) {
+        showStatus(statusEl, "warning", `No open visit found for ${user.fullName}. Nothing saved.`);
+        recordActivityLog({ action: "Attendance Exit", target: `${user.idNumber} (${user.fullName})`, result: "Warning" });
+        if (isAdministrator()) renderActivityLogs();
+        return;
+      }
+
+      const now = new Date();
+      openVisit.timeOut = now.toISOString();
+      saveVisits(visits);
+
+      pinInput.value = "";
+      idInput.value = "";
+      const dur = formatDuration(openVisit.timeIn, openVisit.timeOut);
+      showStatus(statusEl, "success", `Exit recorded for ${user.fullName} at ${formatDateTime(openVisit.timeOut)} (Duration: ${dur}).`);
+      recordActivityLog({ action: "Attendance Exit", target: `${user.idNumber} (${user.fullName})`, result: "Success" });
+      refreshAllViews();
+    }
+
+    /* =========================================================================
+       Users & JSON Backup Handlers
+       ========================================================================= */
+
+    function resetUserForm() {
+      document.getElementById("editingUserOriginalId").value = "";
+      document.getElementById("newUserId").value = "";
+      document.getElementById("newUserName").value = "";
+      document.getElementById("newUserCategory").value = "Student";
+      document.getElementById("newUserPin").value = "";
+      document.getElementById("newUserPin").placeholder = "Enter PIN (e.g. 4+ digits)";
+      document.getElementById("btnAddUser").textContent = "Add User";
+      document.getElementById("btnCancelEditUser").style.display = "none";
+    }
+
+    function startEditUser(idNumber) {
+      if (!requireStaffSession()) return;
+      const user = loadUsers().find((u) => u.idNumber === idNumber);
+      if (!user) return;
+
+      document.getElementById("editingUserOriginalId").value = user.idNumber;
+      document.getElementById("newUserId").value = user.idNumber;
+      document.getElementById("newUserName").value = user.fullName;
+      document.getElementById("newUserCategory").value = user.category;
+      document.getElementById("newUserPin").value = "";
+      document.getElementById("newUserPin").placeholder = "Leave blank to keep current PIN";
+      document.getElementById("btnAddUser").textContent = "Save Changes";
+      document.getElementById("btnCancelEditUser").style.display = "inline-flex";
+      document.getElementById("userStatus").className = "status-msg";
+      document.getElementById("newUserName").focus();
+    }
+
+    async function handleAddUser() {
+      const idEl = document.getElementById("newUserId");
+      const nameEl = document.getElementById("newUserName");
+      const catEl = document.getElementById("newUserCategory");
+      const pinEl = document.getElementById("newUserPin");
+      const statusEl = document.getElementById("userStatus");
+      const originalId = document.getElementById("editingUserOriginalId").value.trim();
+
+      const idNumber = idEl.value.trim();
+      const fullName = nameEl.value.trim();
+      const category = catEl.value;
+      const pin = pinEl.value.trim();
+      const isEditing = originalId !== "";
+
+      if (!idNumber || !fullName || (!isEditing && !pin)) {
+        showStatus(statusEl, "error", isEditing
+          ? "Please fill in ID Number and Full Name."
+          : "Please fill in ID Number, Full Name, and PIN.");
+        return;
+      }
+
+      const users = loadUsers();
+      const duplicate = users.find((u) =>
+        String(u.idNumber).toLowerCase() === idNumber.toLowerCase() && u.idNumber !== originalId
+      );
+      if (duplicate) {
+        showStatus(statusEl, "error", `A user with ID "${idNumber}" already exists.`);
+        recordActivityLog({ action: isEditing ? "User Update" : "User Registration", target: `${idNumber} (${fullName})`, result: "Failed" });
+        return;
+      }
+
+      if (isEditing) {
+        const user = users.find((u) => u.idNumber === originalId);
+        if (!user) {
+          showStatus(statusEl, "error", "The user record could not be found. Refresh the list and try again.");
+          resetUserForm();
+          return;
+        }
+        const oldId = user.idNumber;
+        user.idNumber = idNumber;
+        user.fullName = fullName;
+        user.category = category;
+        if (pin) user.pinHash = await hashPin(pin);
+        saveUsers(users);
+
+        // Keep linked visit records attached if the user's ID number changes.
+        if (oldId !== idNumber) {
+          const visits = loadVisits();
+          visits.forEach((visit) => {
+            if (String(visit.userId).toLowerCase() === oldId.toLowerCase()) visit.userId = idNumber;
+          });
+          saveVisits(visits);
+        }
+        recordActivityLog({ action: "User Updated", target: `${oldId} -> ${idNumber} (${fullName}, ${category})`, result: "Success" });
+        showStatus(statusEl, "success", `User ${fullName} (${idNumber}) updated successfully.`);
+      } else {
+        const pinHash = await hashPin(pin);
+        users.push({ idNumber, fullName, category, status: "active", pinHash });
+        saveUsers(users);
+        recordActivityLog({ action: "User Registration", target: `${idNumber} (${fullName}, ${category})`, result: "Success" });
+        showStatus(statusEl, "success", `User ${fullName} (${idNumber}) added with hashed PIN.`);
+      }
+
+      resetUserForm();
+      refreshAllViews();
+    }
+
+    function handleExportJson() {
+      // Export saved application data. Never export the temporary login session.
+      const users = loadUsers();
+      const visits = loadVisits();
+      const staff = loadStaffAccounts();
+      const activityLogs = loadActivityLogs();
+      const archivedVisits = loadArchivedVisits();
+      const payload = {
+        app: "LVAMS Prototype",
+        backupVersion: 2,
+        exportedAt: new Date().toISOString(),
+        users,
+        visits,
+        staff,
+        activityLogs,
+        archivedVisits
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `lvams-backup-${toLocalDateStr(new Date())}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showStatus(document.getElementById("backupStatus"), "success", "Complete JSON backup exported (users, visits, staff accounts, activity logs, and archived visits). Keep this file private because it contains credential hashes.");
+      recordActivityLog({
+        action: "JSON Backup Export",
+        target: `${users.length} users, ${visits.length} visits, ${staff.length} staff accounts, ${activityLogs.length} logs, ${archivedVisits.length} archived visits`,
+        result: "Success"
+      });
+      if (isAdministrator()) renderActivityLogs();
+    }
+
+    async function handleImportJson(file) {
+      const statusEl = document.getElementById("backupStatus");
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || typeof data !== "object" || Array.isArray(data)) {
+            throw new Error("Invalid JSON backup file.");
+          }
+          const arrayFields = ["users", "visits", "staff", "activityLogs", "archivedVisits"];
+          if (!Array.isArray(data.users)) {
+            throw new Error("Invalid JSON file: expected a 'users' array.");
+          }
+          for (const field of arrayFields) {
+            if (data[field] !== undefined && !Array.isArray(data[field])) {
+              throw new Error(`Invalid JSON file: '${field}' must be an array.`);
+            }
+          }
+
+          const allowedCategories = ["Student", "Faculty", "Employee", "Visitor"];
+          const importedUsers = [];
+          const importedIds = new Set();
+          // Support the older id/name/pin format, but convert PINs to hashes before saving.
+          for (let i = 0; i < data.users.length; i++) {
+            const raw = data.users[i];
+            if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+              throw new Error(`User record ${i + 1} is not a valid object.`);
+            }
+            const idNumber = String(raw.idNumber || raw.id || "").trim();
+            const fullName = String(raw.fullName || raw.name || "").trim();
+            const category = allowedCategories.find(item => item.toLowerCase() === String(raw.category || "").trim().toLowerCase());
+            const status = String(raw.status || "active").trim().toLowerCase();
+            let pinHash = String(raw.pinHash || "").trim();
+            if (!pinHash && raw.pin !== undefined && String(raw.pin).trim()) {
+              pinHash = await hashPin(String(raw.pin));
+            }
+            if (!idNumber || !fullName) throw new Error(`User record ${i + 1} is missing an ID number or full name.`);
+            if (!category) throw new Error(`User ${idNumber} has an unsupported category.`);
+            if (!["active", "inactive"].includes(status)) throw new Error(`User ${idNumber} has an invalid status.`);
+            if (!/^[a-f0-9]{64}$/i.test(pinHash)) throw new Error(`User ${idNumber} has no usable PIN hash. This record was not imported.`);
+            const key = idNumber.toLowerCase();
+            if (importedIds.has(key)) continue;
+            importedIds.add(key);
+            const { id, name, pin, ...safeFields } = raw;
+            importedUsers.push({ ...safeFields, idNumber, fullName, category, status, pinHash });
+          }
+
+          const importedVisits = data.visits || [];
+          const importedStaff = data.staff || [];
+          const importedLogs = data.activityLogs || [];
+          const importedArchived = data.archivedVisits || [];
+          const validateRecords = (records, label, keyName) => {
+            const seen = new Set();
+            for (let i = 0; i < records.length; i++) {
+              const item = records[i];
+              if (!item || typeof item !== "object" || Array.isArray(item) || !String(item[keyName] || "").trim()) {
+                throw new Error(`${label} record ${i + 1} is missing a valid ${keyName}.`);
+              }
+              const key = String(item[keyName]).trim().toLowerCase();
+              if (seen.has(key)) continue;
+              seen.add(key);
+            }
+            return records.filter((item, index) => records.findIndex(other => String(other[keyName]).trim().toLowerCase() === String(item[keyName]).trim().toLowerCase()) === index);
+          };
+          const cleanVisits = validateRecords(importedVisits, "Visit", "id");
+          const cleanStaff = validateRecords(importedStaff, "Staff", "staffId");
+          const cleanLogs = validateRecords(importedLogs, "Activity log", "id");
+          const cleanArchived = validateRecords(importedArchived, "Archived visit", "id");
+          for (const staff of cleanStaff) {
+            if (!staff.username || !staff.role || !staff.status || !((staff.passwordHash && staff.salt) || staff.pinHash)) {
+              throw new Error(`Staff account ${staff.staffId} is incomplete or has no valid credential hash.`);
+            }
+          }
+
+          const mergeBy = (existing, incoming, keyName) => {
+            const keys = new Set(existing.map(item => String(item[keyName] || "").trim().toLowerCase()));
+            const additions = incoming.filter(item => {
+              const key = String(item[keyName]).trim().toLowerCase();
+              if (keys.has(key)) return false;
+              keys.add(key);
+              return true;
+            });
+            return { merged: [...existing, ...additions], added: additions.length, skipped: incoming.length - additions.length };
+          };
+          const usersResult = mergeBy(loadUsers(), importedUsers, "idNumber");
+          const visitsResult = mergeBy(loadVisits(), cleanVisits, "id");
+          const staffResult = mergeBy(loadStaffAccounts(), cleanStaff, "staffId");
+          const logsResult = mergeBy(loadActivityLogs(), cleanLogs, "id");
+          const archivedResult = mergeBy(loadArchivedVisits(), cleanArchived, "id");
+
+          const summary = [
+            `New users: ${usersResult.added} (duplicates skipped: ${usersResult.skipped})`,
+            `New visits: ${visitsResult.added}`,
+            `New staff accounts: ${staffResult.added}`,
+            `New activity logs: ${logsResult.added}`,
+            `New archived visits: ${archivedResult.added}`,
+            "Existing records will be preserved. Nothing will be overwritten or deleted."
+          ].join("\n");
+          if (!window.confirm(`Merge this backup into the current system?\n\n${summary}`)) {
+            showStatus(statusEl, "warning", "Import cancelled. No records were changed.");
+            return;
+          }
+
+          // All validation completes before any storage is changed.
+          saveUsers(usersResult.merged);
+          saveVisits(visitsResult.merged);
+          saveStaffAccounts(staffResult.merged);
+          localStorage.setItem(STORAGE_KEYS.ACTIVITY_LOGS, JSON.stringify(logsResult.merged));
+          saveArchivedVisits(archivedResult.merged);
+          recordActivityLog({
+            action: "JSON Backup Import",
+            target: `${usersResult.added} users, ${visitsResult.added} visits, ${staffResult.added} staff, ${logsResult.added} logs, ${archivedResult.added} archived visits added (${file.name})`,
+            result: "Success"
+          });
+          refreshAllViews();
+          showStatus(statusEl, "success", `Backup merged successfully. ${usersResult.added} users, ${visitsResult.added} visits, ${staffResult.added} staff accounts, ${logsResult.added} activity logs, and ${archivedResult.added} archived visits added. Existing records were preserved.`);
+        } catch (error) {
+          showStatus(statusEl, "error", error.message || "Could not read JSON file. Please check the file format.");
+          recordActivityLog({ action: "JSON Backup Import", target: file.name, result: "Failed" });
+          if (isAdministrator()) renderActivityLogs();
+        }
+      };
+      reader.onerror = () => showStatus(statusEl, "error", "Could not read the selected JSON file.");
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       Initialization & Event Wiring
+       ========================================================================= */
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleString([], {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    // Show initial setup when no Administrator exists, login when unauthenticated, or protected dashboard
+    function applyAuthUI() {
+      const setupView = document.getElementById("initialSetupView");
+      const loginView = document.getElementById("loginView");
+      const recoveryView = document.getElementById("adminRecoveryView");
+      const dashboardView = document.getElementById("dashboardView");
+      const sessionPill = document.getElementById("sessionPill");
+      const btnLogout = document.getElementById("btnLogout");
+      const roleNotice = document.getElementById("staffRoleNotice");
+
+      recoveryView.style.display = "none";
+
+      if (!hasAdministratorAccount()) {
+        clearStaffSession();
+        setupView.style.display = "block";
+        setupView.removeAttribute("aria-hidden");
+        loginView.style.display = "none";
+        dashboardView.style.display = "none";
+        sessionPill.classList.remove("show");
+        btnLogout.style.display = "none";
+        return;
+      }
+
+      const session = getStaffSession();
+      if (!session) {
+        setupView.style.display = "none";
+        setupView.setAttribute("aria-hidden", "true");
+        loginView.style.display = "block";
+        document.getElementById("staffUsernameInput").disabled = false;
+        document.getElementById("staffPasswordInput").disabled = false;
+        document.getElementById("btnStaffLogin").disabled = false;
+        dashboardView.style.display = "none";
+        sessionPill.classList.remove("show");
+        btnLogout.style.display = "none";
+        return;
+      }
+
+      setupView.style.display = "none";
+      setupView.setAttribute("aria-hidden", "true");
+      loginView.style.display = "none";
+      dashboardView.style.display = "block";
+      document.getElementById("sessionStaffName").textContent = session.fullName;
+      document.getElementById("sessionRoleBadge").textContent = session.role;
+      sessionPill.classList.add("show");
+      btnLogout.style.display = "inline-flex";
+
+      const isAdmin = session.role === "Administrator";
+      document.querySelectorAll(".admin-only-card").forEach((el) => {
+        el.style.display = isAdmin ? "block" : "none";
+      });
+      document.querySelectorAll(".admin-only-tab").forEach((el) => {
+        el.style.display = isAdmin ? "block" : "none";
+      });
+      if (!isAdmin) {
+        const activeAdminPanel = ["tab-staff", "tab-logs", "tab-archive"].some((id) =>
+          document.getElementById(id)?.classList.contains("active")
+        );
+        if (activeAdminPanel) {
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          const firstTab = document.querySelector('.tab-btn[data-tab="record"]');
+          if (firstTab) {
+            firstTab.classList.add("active");
+            firstTab.setAttribute("aria-selected", "true");
+          }
+          document.getElementById("tab-record").classList.add("active");
+        }
+      }
+      if (roleNotice) {
+        roleNotice.classList.toggle("show", !isAdmin);
+      }
+
+      refreshAllViews();
+    }
+
+    async function handleStaffLogin() {
+      const usernameEl = document.getElementById("staffUsernameInput");
+      const passwordEl = document.getElementById("staffPasswordInput");
+      const errorEl = document.getElementById("loginError");
+
+      const username = usernameEl.value.trim();
+      const password = passwordEl.value;
+      errorEl.className = "status-msg error";
+      errorEl.textContent = "";
+
+      if (!username || !password) {
+        showStatus(errorEl, "error", "Please enter both your Username and Password.");
+        return;
+      }
+
+      const staffList = loadStaffAccounts();
+      const staff = staffList.find(
+        (s) =>
+          (s.username && s.username.toLowerCase() === username.toLowerCase()) ||
+          s.staffId.toLowerCase() === username.toLowerCase()
+      );
+
+      if (!staff) {
+        showStatus(errorEl, "error", "Invalid username or password.");
+        recordActivityLog({ staffId: "UNKNOWN", username, action: "Staff Login", target: "Dashboard", result: "Failed" });
+        return;
+      }
+
+      if (staff.status !== "active") {
+        showStatus(errorEl, "error", "This staff account is inactive. Contact an Administrator.");
+        recordActivityLog({ staffId: staff.staffId, username: staff.username, action: "Staff Login", target: "Dashboard", result: "Blocked" });
+        return;
+      }
+
+      const passwordMatches = await verifyStaffPassword(staff, password);
+      if (!passwordMatches) {
+        showStatus(errorEl, "error", "Invalid username or password.");
+        recordActivityLog({ staffId: staff.staffId, username: staff.username, action: "Staff Login", target: "Dashboard", result: "Failed" });
+        return;
+      }
+
+      setStaffSession({
+        staffId: staff.staffId,
+        username: staff.username,
+        fullName: staff.fullName,
+        role: staff.role,
+        loginAt: new Date().toISOString()
+      });
+
+      recordActivityLog({
+        staffId: staff.staffId,
+        username: staff.username,
+        action: "Staff Login",
+        target: `${staff.role} Dashboard`,
+        result: "Success"
+      });
+
+      passwordEl.value = "";
+      passwordEl.type = "password";
+      document.getElementById("toggleStaffPinBtn").textContent = "Show";
+      applyAuthUI();
+    }
+
+    function handleLogout() {
+      const session = getStaffSession();
+      if (session) {
+        recordActivityLog({
+          staffId: session.staffId,
+          username: session.username,
+          action: "Staff Logout",
+          target: `${session.role} Dashboard`,
+          result: "Success"
+        });
+      }
+      clearStaffSession();
+      resetStaffForm();
+      document.getElementById("staffUsernameInput").value = "";
+      document.getElementById("staffPasswordInput").value = "";
+      document.getElementById("loginError").className = "status-msg error";
+      document.getElementById("loginError").textContent = "";
+      applyAuthUI();
+    }
+
+    function resetStaffForm() {
+      const editingEl = document.getElementById("editingStaffOriginalId");
+      if (!editingEl) return;
+      editingEl.value = "";
+      document.getElementById("staffFormTitle").textContent = "Register Staff Account";
+      document.getElementById("btnSaveStaff").textContent = "Register Staff Account";
+      document.getElementById("btnCancelEditStaff").style.display = "none";
+      document.getElementById("staffPwOptionalHint").textContent = "";
+      document.getElementById("newStaffId").value = "";
+      document.getElementById("newStaffName").value = "";
+      document.getElementById("newStaffUsername").value = "";
+      document.getElementById("newStaffRole").value = "Library Staff";
+      document.getElementById("newStaffStatus").value = "active";
+      document.getElementById("newStaffPassword").value = "";
+      document.getElementById("newStaffConfirmPassword").value = "";
+      document.getElementById("newStaffAttendancePin").value = "";
+      document.getElementById("newStaffPassword").type = "password";
+      document.getElementById("toggleNewStaffPwBtn").textContent = "Show";
+    }
+
+    function startEditStaff(staffId) {
+      if (!requireStaffSession() || !isAdministrator()) return;
+      const staff = loadStaffAccounts().find((s) => s.staffId === staffId);
+      if (!staff) return;
+
+      document.getElementById("editingStaffOriginalId").value = staff.staffId;
+      document.getElementById("staffFormTitle").textContent = `Edit Staff Account (${staff.staffId})`;
+      document.getElementById("btnSaveStaff").textContent = "Save Changes";
+      document.getElementById("btnCancelEditStaff").style.display = "inline-flex";
+      document.getElementById("staffPwOptionalHint").textContent = "(leave blank to keep current password)";
+      document.getElementById("newStaffId").value = staff.staffId;
+      document.getElementById("newStaffName").value = staff.fullName;
+      document.getElementById("newStaffUsername").value = staff.username;
+      document.getElementById("newStaffRole").value = staff.role;
+      document.getElementById("newStaffStatus").value = staff.status;
+      document.getElementById("newStaffPassword").value = "";
+      document.getElementById("newStaffConfirmPassword").value = "";
+      document.getElementById("newStaffAttendancePin").value = "";
+      document.getElementById("staffStatus").className = "status-msg";
+      document.getElementById("newStaffName").focus();
+    }
+
+    function countActiveAdmins(staffList) {
+      return staffList.filter((s) => s.role === "Administrator" && s.status === "active").length;
+    }
+
+    async function handleSaveStaff() {
+      if (!requireStaffSession() || !isAdministrator()) return;
+      const originalId = document.getElementById("editingStaffOriginalId").value.trim();
+      const staffId = document.getElementById("newStaffId").value.trim();
+      const fullName = document.getElementById("newStaffName").value.trim();
+      const username = document.getElementById("newStaffUsername").value.trim();
+      const role = document.getElementById("newStaffRole").value;
+      const status = document.getElementById("newStaffStatus").value;
+      const password = document.getElementById("newStaffPassword").value;
+      const confirmPassword = document.getElementById("newStaffConfirmPassword").value;
+      const attendancePin = document.getElementById("newStaffAttendancePin").value.trim();
+      const statusEl = document.getElementById("staffStatus");
+
+      if (!staffId || !fullName || !username) {
+        showStatus(statusEl, "error", "Please fill in Staff ID, Full Name, and Username.");
+        return;
+      }
+
+      const staffList = loadStaffAccounts();
+      const isEditing = originalId !== "";
+      if (attendancePin && !/^\d{4}$/.test(attendancePin)) {
+        showStatus(statusEl, "error", "Attendance PIN must contain exactly 4 digits.");
+        return;
+      }
+
+      // Prevent duplicate Staff IDs and Usernames
+      const duplicateId = staffList.find(
+        (s) => s.staffId.toLowerCase() === staffId.toLowerCase() && s.staffId !== originalId
+      );
+      if (duplicateId) {
+        showStatus(statusEl, "error", `Staff ID "${staffId}" is already in use.`);
+        return;
+      }
+
+      const duplicateUsername = staffList.find(
+        (s) => (s.username || "").toLowerCase() === username.toLowerCase() && s.staffId !== originalId
+      );
+      if (duplicateUsername) {
+        showStatus(statusEl, "error", `Username "${username}" is already taken.`);
+        return;
+      }
+
+      if (!isEditing) {
+        if (!attendancePin) {
+          showStatus(statusEl, "error", "Please set a separate 4-digit attendance PIN for this staff account.");
+          return;
+        }
+        if (!password || !confirmPassword) {
+          showStatus(statusEl, "error", "Please enter and confirm a password for the new staff account.");
+          return;
+        }
+        if (password !== confirmPassword) {
+          showStatus(statusEl, "error", "Password and Confirm Password do not match.");
+          return;
+        }
+
+        const salt = generateSaltHex();
+        const passwordHash = await hashSaltedPassword(salt, password);
+        const attendancePinHash = await hashPin(attendancePin);
+        staffList.push({
+          staffId,
+          username,
+          fullName,
+          role,
+          status,
+          salt,
+          passwordHash,
+          attendancePinHash
+        });
+        saveStaffAccounts(staffList);
+        resetStaffForm();
+        showStatus(statusEl, "success", `Staff account "${username}" (${role}) registered with salted SHA-256 password.`);
+        recordActivityLog({ action: "Staff Account Created", target: `${staffId} (${username}, ${role})`, result: "Success" });
+        renderStaffTable();
+        renderActivityLogs();
+        return;
+      }
+
+      // Editing an existing staff account
+      const targetIndex = staffList.findIndex((s) => s.staffId === originalId);
+      if (targetIndex === -1) {
+        showStatus(statusEl, "error", "Original staff account could not be found.");
+        return;
+      }
+
+      const existing = staffList[targetIndex];
+      const wasActiveAdmin = existing.role === "Administrator" && existing.status === "active";
+      const willBeActiveAdmin = role === "Administrator" && status === "active";
+      if (wasActiveAdmin && !willBeActiveAdmin && countActiveAdmins(staffList) <= 1) {
+        showStatus(statusEl, "error", "Action blocked: you cannot deactivate or demote the last active Administrator.");
+        recordActivityLog({ action: "Staff Account Updated", target: `${existing.staffId} (${existing.username})`, result: "Blocked" });
+        renderActivityLogs();
+        return;
+      }
+
+      let salt = existing.salt;
+      let passwordHash = existing.passwordHash;
+      let attendancePinHash = existing.attendancePinHash || "";
+      if (!attendancePinHash && !attendancePin) {
+        showStatus(statusEl, "error", "Please set a 4-digit attendance PIN for this existing staff account.");
+        return;
+      }
+      if (attendancePin) attendancePinHash = await hashPin(attendancePin);
+      if (password || confirmPassword) {
+        if (password !== confirmPassword) {
+          showStatus(statusEl, "error", "Password and Confirm Password do not match.");
+          return;
+        }
+        salt = generateSaltHex();
+        passwordHash = await hashSaltedPassword(salt, password);
+      }
+
+      staffList[targetIndex] = {
+        ...existing,
+        staffId,
+        username,
+        fullName,
+        role,
+        status,
+        salt,
+        passwordHash,
+        attendancePinHash
+      };
+      saveStaffAccounts(staffList);
+
+      // Update current session display if admin edited their own record
+      const currentSession = getStaffSession();
+      if (currentSession && currentSession.staffId === originalId) {
+        setStaffSession({
+          ...currentSession,
+          staffId,
+          username,
+          fullName,
+          role
+        });
+        document.getElementById("sessionStaffName").textContent = fullName;
+        document.getElementById("sessionRoleBadge").textContent = role;
+      }
+
+      resetStaffForm();
+      showStatus(statusEl, "success", `Staff account "${username}" updated.`);
+      recordActivityLog({ action: "Staff Account Updated", target: `${staffId} (${username}, ${role}, ${status})`, result: "Success" });
+      renderStaffTable();
+      renderActivityLogs();
+    }
+
+    function handleClearAllVisits() {
+      if (!requireStaffSession() || !isAdministrator()) return;
+      const statusEl = document.getElementById("backupStatus");
+      const count = loadVisits().length;
+      if (count === 0) {
+        showStatus(statusEl, "warning", "There are no visit records to clear.");
+        return;
+      }
+      const confirmed = window.confirm(
+        `Are you sure you want to permanently clear all ${count} visit record(s)? This cannot be undone unless you have a JSON backup.`
+      );
+      if (!confirmed) return;
+
+      saveVisits([]);
+      recordActivityLog({ action: "All Visits Cleared", target: `${count} visit record(s)`, result: "Success" });
+      refreshAllViews();
+      showStatus(statusEl, "success", `Cleared ${count} visit record(s).`);
+    }
+
+    function handleArchiveSelected() {
+      if (!requireStaffSession() || !isAdministrator()) return;
+      const statusEl = document.getElementById("archiveStatus");
+      const selectedIds = Array.from(document.querySelectorAll(".active-archive-cb:checked")).map((cb) => cb.value);
+
+      if (selectedIds.length === 0) {
+        showStatus(statusEl, "warning", "Please select at least one active attendance record to archive.");
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `Archive ${selectedIds.length} selected attendance record(s)? They will be moved from active visits to the archive.`
+      );
+      if (!confirmed) return;
+
+      const selectedSet = new Set(selectedIds);
+      const visits = loadVisits();
+      const archived = loadArchivedVisits();
+      const session = getStaffSession();
+      const nowIso = new Date().toISOString();
+
+      const remainingVisits = [];
+      let movedCount = 0;
+      visits.forEach((v) => {
+        if (selectedSet.has(v.id)) {
+          archived.push({
+            ...v,
+            archivedAt: nowIso,
+            archivedBy: session ? session.staffId : "ADMIN"
+          });
+          movedCount += 1;
+        } else {
+          remainingVisits.push(v);
+        }
+      });
+
+      saveVisits(remainingVisits);
+      saveArchivedVisits(archived);
+      recordActivityLog({
+        action: "Records Archived",
+        target: `${movedCount} attendance record(s)`,
+        result: "Success"
+      });
+      refreshAllViews();
+      showStatus(statusEl, "success", `Archived ${movedCount} attendance record(s).`);
+    }
+
+    function handleRestoreArchived() {
+      if (!requireStaffSession() || !isAdministrator()) return;
+      const statusEl = document.getElementById("archivedManageStatus");
+      const selectedIds = Array.from(document.querySelectorAll(".stored-archive-cb:checked")).map((cb) => cb.value);
+
+      if (selectedIds.length === 0) {
+        showStatus(statusEl, "warning", "Please select at least one archived record to restore.");
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `Restore ${selectedIds.length} selected archived record(s) back to active attendance visits?`
+      );
+      if (!confirmed) return;
+
+      const selectedSet = new Set(selectedIds);
+      const visits = loadVisits();
+      const archived = loadArchivedVisits();
+
+      const remainingArchived = [];
+      let restoredCount = 0;
+      archived.forEach((v) => {
+        if (selectedSet.has(v.id)) {
+          const { archivedAt, archivedBy, ...originalVisit } = v;
+          visits.push(originalVisit);
+          restoredCount += 1;
+        } else {
+          remainingArchived.push(v);
+        }
+      });
+
+      saveVisits(visits);
+      saveArchivedVisits(remainingArchived);
+      recordActivityLog({
+        action: "Archived Records Restored",
+        target: `${restoredCount} attendance record(s)`,
+        result: "Success"
+      });
+      refreshAllViews();
+      showStatus(statusEl, "success", `Restored ${restoredCount} archived record(s) to active visits.`);
+    }
+
+    function handleDeleteArchived() {
+      if (!requireStaffSession() || !isAdministrator()) return;
+      const statusEl = document.getElementById("archivedManageStatus");
+      const selectedIds = Array.from(document.querySelectorAll(".stored-archive-cb:checked")).map((cb) => cb.value);
+
+      if (selectedIds.length === 0) {
+        showStatus(statusEl, "warning", "Please select at least one archived record to permanently delete.");
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `PERMANENT DELETION WARNING: Are you sure you want to permanently delete ${selectedIds.length} archived record(s)? This action cannot be undone.`
+      );
+      if (!confirmed) return;
+
+      const selectedSet = new Set(selectedIds);
+      const archived = loadArchivedVisits();
+      const remainingArchived = archived.filter((v) => !selectedSet.has(v.id));
+      const deletedCount = archived.length - remainingArchived.length;
+
+      saveArchivedVisits(remainingArchived);
+      recordActivityLog({
+        action: "Archived Records Deleted",
+        target: `${deletedCount} archived record(s)`,
+        result: "Success"
+      });
+      refreshAllViews();
+      showStatus(statusEl, "success", `Permanently deleted ${deletedCount} archived record(s).`);
+    }
+
+    async function handleInitialAdminSetup() {
+      const errorEl = document.getElementById("setupError");
+      errorEl.className = "status-msg error";
+      errorEl.textContent = "";
+
+      // Lock out initial setup permanently once an Administrator exists
+      if (hasAdministratorAccount()) {
+        applyAuthUI();
+        return;
+      }
+
+      const staffId = document.getElementById("setupAdminId").value.trim();
+      const fullName = document.getElementById("setupAdminName").value.trim();
+      const username = document.getElementById("setupAdminUsername").value.trim();
+      const password = document.getElementById("setupAdminPassword").value;
+      const confirmPassword = document.getElementById("setupAdminConfirmPassword").value;
+      const attendancePin = document.getElementById("setupAdminAttendancePin").value.trim();
+
+      if (!staffId || !fullName || !username || !password || !confirmPassword || !attendancePin) {
+        showStatus(errorEl, "error", "Please complete all fields, including a separate 4-digit attendance PIN.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showStatus(errorEl, "error", "Password and Confirm Password do not match.");
+        return;
+      }
+      if (!/^\d{4}$/.test(attendancePin)) {
+        showStatus(errorEl, "error", "Attendance PIN must contain exactly 4 digits.");
+        return;
+      }
+
+      const staffList = loadStaffAccounts();
+      if (staffList.some((s) => s.staffId.toLowerCase() === staffId.toLowerCase())) {
+        showStatus(errorEl, "error", `Staff ID "${staffId}" is already in use.`);
+        return;
+      }
+      if (staffList.some((s) => (s.username || "").toLowerCase() === username.toLowerCase())) {
+        showStatus(errorEl, "error", `Username "${username}" is already taken.`);
+        return;
+      }
+
+      const salt = generateSaltHex();
+      const passwordHash = await hashSaltedPassword(salt, password);
+      const attendancePinHash = await hashPin(attendancePin);
+
+      staffList.push({
+        staffId,
+        username,
+        fullName,
+        role: "Administrator",
+        status: "active",
+        salt,
+        passwordHash,
+        attendancePinHash
+      });
+      saveStaffAccounts(staffList);
+      recordActivityLog({
+        staffId,
+        username,
+        action: "Initial Admin Setup",
+        target: `${staffId} (${username})`,
+        result: "Success"
+      });
+
+      // Clear setup fields and transition immediately to the Login screen
+      document.getElementById("initialSetupForm").reset();
+      document.getElementById("setupAdminPassword").type = "password";
+      document.getElementById("toggleSetupPwBtn").textContent = "Show";
+      applyAuthUI();
+      showStatus(
+        document.getElementById("loginError"),
+        "success",
+        "Administrator account created. Please sign in below."
+      );
+      document.getElementById("staffUsernameInput").focus();
+    }
+
+    function openAdminRecovery() {
+      if (getStaffSession()) return;
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("initialSetupView").style.display = "none";
+      document.getElementById("adminRecoveryView").style.display = "block";
+      const status = document.getElementById("recoveryStatus");
+      status.className = "status-msg";
+      status.textContent = "";
+      document.getElementById("recoveryAdminId").focus();
+    }
+
+    async function handleAdminRecovery() {
+      const status = document.getElementById("recoveryStatus");
+      const staffId = document.getElementById("recoveryAdminId").value.trim();
+      const fullName = document.getElementById("recoveryAdminName").value.trim();
+      const username = document.getElementById("recoveryAdminUsername").value.trim();
+      const password = document.getElementById("recoveryAdminPassword").value;
+      const confirmPassword = document.getElementById("recoveryAdminConfirmPassword").value;
+      const phrase = document.getElementById("recoveryConfirmPhrase").value.trim();
+      status.className = "status-msg";
+      status.textContent = "";
+
+      if (getStaffSession()) {
+        showStatus(status, "error", "Log out before using Administrator recovery.");
+        return;
+      }
+      if (!staffId || !fullName || !username || !password || !confirmPassword || !phrase) {
+        showStatus(status, "error", "Please complete every field.");
+        return;
+      }
+      if (password.length < 8) {
+        showStatus(status, "error", "Use a password with at least 8 characters.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        showStatus(status, "error", "Password and Confirm Password do not match.");
+        return;
+      }
+      if (phrase !== "RESET ADMIN ACCESS") {
+        showStatus(status, "error", "Confirmation phrase does not match. Type RESET ADMIN ACCESS exactly.");
+        return;
+      }
+
+      const staffList = loadStaffAccounts();
+      const duplicate = staffList.find(s => (
+        String(s.staffId || "").toLowerCase() === staffId.toLowerCase() ||
+        String(s.username || s.staffId || "").toLowerCase() === username.toLowerCase()
+      ));
+      if (duplicate) {
+        showStatus(status, "error", "That Staff ID or username is already present in the staff records. Choose new details not used by an existing account.");
+        return;
+      }
+
+      const oldAdminCount = staffList.filter(s => s.role === "Administrator" && s.status === "active").length;
+      if (!oldAdminCount) {
+        showStatus(status, "error", "No active Administrator account was found. Please use the Initial Administrator Setup screen instead.");
+        return;
+      }
+      if (!window.confirm("This will deactivate existing Administrator accounts and create a replacement. Library Staff accounts and all library attendance data will remain unchanged. Continue?")) return;
+
+      staffList.forEach(s => {
+        if (s.role === "Administrator" && s.status === "active") s.status = "inactive";
+      });
+      const salt = generateSaltHex();
+      const passwordHash = await hashSaltedPassword(salt, password);
+      staffList.push({ staffId, username, fullName, role: "Administrator", status: "active", salt, passwordHash });
+      saveStaffAccounts(staffList);
+      recordActivityLog({ staffId, username, action: "Administrator Account Recovery", target: `${staffId} (${username}); previous active Administrator accounts deactivated`, result: "Success" });
+
+      document.getElementById("adminRecoveryForm").reset();
+      document.getElementById("adminRecoveryView").style.display = "none";
+      applyAuthUI();
+      showStatus(document.getElementById("loginError"), "success", "Replacement Administrator account created. Please sign in with your new username and password.");
+      document.getElementById("staffUsernameInput").focus();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await seedSampleDataIfEmpty();
+      await normalizeUsers();
+
+      // Set default reporting period and date values
+      const reportToday = new Date();
+      const reportTodayStr = toLocalDateStr(reportToday);
+      document.getElementById("reportDate").value = reportTodayStr;
+      document.getElementById("reportMonth").value = reportTodayStr.slice(0, 7);
+      document.getElementById("reportQuarter").value = String(Math.floor(reportToday.getMonth() / 3) + 1);
+      document.getElementById("reportQuarterYear").value = String(reportToday.getFullYear());
+      document.getElementById("reportYear").value = String(reportToday.getFullYear());
+      document.getElementById("reportFrom").value = reportTodayStr;
+      document.getElementById("reportTo").value = reportTodayStr;
+
+      // Start live clock
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Initial Administrator Setup actions (active only when no Administrator exists)
+      document.getElementById("initialSetupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleInitialAdminSetup();
+      });
+      document.getElementById("toggleSetupPwBtn").addEventListener("click", () => {
+        const pw = document.getElementById("setupAdminPassword");
+        const btn = document.getElementById("toggleSetupPwBtn");
+        if (pw.type === "password") {
+          pw.type = "text";
+          btn.textContent = "Hide";
+        } else {
+          pw.type = "password";
+          btn.textContent = "Show";
+        }
+      });
+
+      // Login & Logout actions
+      document.getElementById("btnOpenAdminRecovery").addEventListener("click", openAdminRecovery);
+      document.getElementById("btnCancelAdminRecovery").addEventListener("click", () => {
+        document.getElementById("adminRecoveryForm").reset();
+        document.getElementById("adminRecoveryView").style.display = "none";
+        applyAuthUI();
+      });
+      document.getElementById("btnCompleteAdminRecovery").addEventListener("click", handleAdminRecovery);
+      document.getElementById("staffLoginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleStaffLogin();
+      });
+      document.getElementById("btnClearLoginFields").addEventListener("click", () => {
+        const usernameEl = document.getElementById("staffUsernameInput");
+        const passwordEl = document.getElementById("staffPasswordInput");
+        const errorEl = document.getElementById("loginError");
+        usernameEl.value = "";
+        passwordEl.value = "";
+        passwordEl.type = "password";
+        document.getElementById("toggleStaffPinBtn").textContent = "Show";
+        errorEl.className = "status-msg error";
+        errorEl.textContent = "";
+        usernameEl.focus();
+      });
+      document.getElementById("toggleStaffPinBtn").addEventListener("click", () => {
+        const pw = document.getElementById("staffPasswordInput");
+        const btn = document.getElementById("toggleStaffPinBtn");
+        if (pw.type === "password") {
+          pw.type = "text";
+          btn.textContent = "Hide";
+        } else {
+          pw.type = "password";
+          btn.textContent = "Show";
+        }
+      });
+      document.getElementById("btnLogout").addEventListener("click", handleLogout);
+
+      // Tab switching (protected by active session + role)
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!requireStaffSession()) return;
+          if ((btn.dataset.tab === "staff" || btn.dataset.tab === "logs" || btn.dataset.tab === "archive") && !isAdministrator()) return;
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        });
+      });
+
+      // Record tab actions
+      document.getElementById("btnEntry").addEventListener("click", () => {
+        if (requireStaffSession()) handleEntry();
+      });
+      document.getElementById("btnExit").addEventListener("click", () => {
+        if (requireStaffSession()) handleExit();
+      });
+
+      // Visits tab filters
+      document.getElementById("visitSearch").addEventListener("input", () => {
+        if (requireStaffSession()) renderAllVisits();
+      });
+      document.getElementById("visitCategoryFilter").addEventListener("change", () => {
+        if (requireStaffSession()) renderAllVisits();
+      });
+
+      // Report tab period and date controls
+      document.getElementById("reportPeriod").addEventListener("change", () => {
+        if (requireStaffSession()) updateReportPeriodFields();
+      });
+      ["reportDate", "reportMonth", "reportQuarter", "reportQuarterYear", "reportYear", "reportFrom", "reportTo"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          if (requireStaffSession()) renderReport();
+        });
+      });
+      document.getElementById("btnTodayReport").addEventListener("click", () => {
+        if (!requireStaffSession()) return;
+        const todayStr = toLocalDateStr(new Date());
+        document.getElementById("reportDate").value = todayStr;
+        renderReport();
+      });
+      updateReportPeriodFields();
+
+      // Ordinary library user management (Administrator and Library Staff)
+      document.getElementById("btnAddUser").addEventListener("click", () => {
+        if (requireStaffSession()) handleAddUser();
+      });
+      document.getElementById("btnCancelEditUser").addEventListener("click", () => {
+        resetUserForm();
+        document.getElementById("userStatus").className = "status-msg";
+      });
+      document.getElementById("usersTableBody").addEventListener("click", (e) => {
+        if (!requireStaffSession()) return;
+        const editUserBtn = e.target.closest("[data-edit-user]");
+        if (editUserBtn) {
+          startEditUser(editUserBtn.getAttribute("data-edit-user"));
+          return;
+        }
+        const delUserBtn = e.target.closest("[data-delete-user]");
+        if (delUserBtn) {
+          const delId = delUserBtn.getAttribute("data-delete-user");
+          const allUsers = loadUsers();
+          const target = allUsers.find((u) => u.idNumber === delId);
+          if (!target) return;
+          if (!window.confirm(`Delete user ${target.fullName} (${target.idNumber})? This cannot be undone. Existing visit records will be kept.`)) return;
+          saveUsers(allUsers.filter((u) => u.idNumber !== delId));
+          recordActivityLog({
+            action: "User Deleted",
+            target: `${target.idNumber} (${target.fullName})`,
+            result: "Success"
+          });
+          showStatus(document.getElementById("userStatus"), "success", `User ${target.fullName} (${target.idNumber}) deleted.`);
+          refreshAllViews();
+          return;
+        }
+        const btn = e.target.closest("[data-toggle-user]");
+        if (!btn) return;
+        const targetId = btn.getAttribute("data-toggle-user");
+        const users = loadUsers();
+        const user = users.find((u) => u.idNumber === targetId);
+        if (user) {
+          user.status = user.status === "active" ? "inactive" : "active";
+          saveUsers(users);
+          recordActivityLog({
+            action: "User Status Change",
+            target: `${user.idNumber} (${user.fullName}) -> ${user.status}`,
+            result: "Success"
+          });
+          refreshAllViews();
+        }
+      });
+
+      // System Backup & Clear Records (Administrator only)
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        if (requireStaffSession() && isAdministrator()) handleExportJson();
+      });
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        if (requireStaffSession() && isAdministrator()) {
+          document.getElementById("importFileInput").click();
+        }
+      });
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        if (requireStaffSession() && isAdministrator()) {
+          handleImportJson(e.target.files[0]);
+        }
+        e.target.value = "";
+      });
+      document.getElementById("btnClearVisits").addEventListener("click", handleClearAllVisits);
+
+      // Staff Account Registration & Management (Administrator only)
+      document.getElementById("toggleNewStaffPwBtn").addEventListener("click", () => {
+        const pw = document.getElementById("newStaffPassword");
+        const btn = document.getElementById("toggleNewStaffPwBtn");
+        if (pw.type === "password") {
+          pw.type = "text";
+          btn.textContent = "Hide";
+        } else {
+          pw.type = "password";
+          btn.textContent = "Show";
+        }
+      });
+      document.getElementById("btnSaveStaff").addEventListener("click", handleSaveStaff);
+      document.getElementById("btnCancelEditStaff").addEventListener("click", () => {
+        resetStaffForm();
+        document.getElementById("staffStatus").className = "status-msg";
+      });
+      document.getElementById("staffSearch").addEventListener("input", () => {
+        if (requireStaffSession() && isAdministrator()) renderStaffTable();
+      });
+      document.getElementById("staffTableBody").addEventListener("click", (e) => {
+        if (!requireStaffSession() || !isAdministrator()) return;
+        const editBtn = e.target.closest("[data-edit-staff]");
+        if (editBtn) {
+          startEditStaff(editBtn.getAttribute("data-edit-staff"));
+          return;
+        }
+        const deleteStaffBtn = e.target.closest("[data-delete-staff]");
+        if (deleteStaffBtn) {
+          const delId = deleteStaffBtn.getAttribute("data-delete-staff");
+          const list = loadStaffAccounts();
+          const target = list.find((s) => s.staffId === delId);
+          if (!target) return;
+          const statusEl = document.getElementById("staffStatus");
+          const session = getStaffSession();
+
+          if (session && session.staffId === target.staffId) {
+            showStatus(statusEl, "error", "Action blocked: you cannot delete your own account while signed in.");
+            return;
+          }
+          if (target.role === "Administrator" && target.status === "active" && countActiveAdmins(list) <= 1) {
+            showStatus(statusEl, "error", "Action blocked: you cannot delete the last active Administrator.");
+            recordActivityLog({
+              action: "Staff Deleted",
+              target: `${target.staffId} (${target.username})`,
+              result: "Blocked"
+            });
+            renderActivityLogs();
+            return;
+          }
+          if (!window.confirm(`Delete staff account ${target.fullName} (${target.staffId})? This cannot be undone.`)) return;
+
+          saveStaffAccounts(list.filter((s) => s.staffId !== delId));
+          if (document.getElementById("editingStaffOriginalId").value === delId) resetStaffForm();
+          recordActivityLog({
+            action: "Staff Deleted",
+            target: `${target.staffId} (${target.username})`,
+            result: "Success"
+          });
+          showStatus(statusEl, "success", `Staff account ${target.fullName} (${target.staffId}) deleted.`);
+          renderStaffTable();
+          renderActivityLogs();
+          return;
+        }
+        const toggleBtn = e.target.closest("[data-toggle-staff]");
+        if (!toggleBtn) return;
+        const targetId = toggleBtn.getAttribute("data-toggle-staff");
+        const staffList = loadStaffAccounts();
+        const staff = staffList.find((s) => s.staffId === targetId);
+        if (!staff) return;
+
+        // Prevent deactivating the last active Administrator
+        if (staff.role === "Administrator" && staff.status === "active" && countActiveAdmins(staffList) <= 1) {
+          showStatus(
+            document.getElementById("staffStatus"),
+            "error",
+            "Action blocked: you cannot deactivate the last active Administrator."
+          );
+          recordActivityLog({
+            action: "Staff Status Change",
+            target: `${staff.staffId} (${staff.username})`,
+            result: "Blocked"
+          });
+          renderActivityLogs();
+          return;
+        }
+
+        staff.status = staff.status === "active" ? "inactive" : "active";
+        saveStaffAccounts(staffList);
+        recordActivityLog({
+          action: "Staff Status Change",
+          target: `${staff.staffId} (${staff.username}) -> ${staff.status}`,
+          result: "Success"
+        });
+        renderStaffTable();
+        renderActivityLogs();
+      });
+
+      // Activity Logs filters (Administrator only)
+      document.getElementById("logSearch").addEventListener("input", () => {
+        if (requireStaffSession() && isAdministrator()) renderActivityLogs();
+      });
+      document.getElementById("logDateFilter").addEventListener("change", () => {
+        if (requireStaffSession() && isAdministrator()) renderActivityLogs();
+      });
+      document.getElementById("btnClearLogDate").addEventListener("click", () => {
+        if (!requireStaffSession() || !isAdministrator()) return;
+        document.getElementById("logDateFilter").value = "";
+        document.getElementById("logSearch").value = "";
+        renderActivityLogs();
+      });
+
+      // Archive & History filters and actions (Administrator only)
+      ["archiveActiveSearch", "archiveActiveFrom", "archiveActiveTo"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          if (requireStaffSession() && isAdministrator()) renderArchiveActiveTable();
+        });
+      });
+      document.getElementById("btnResetActiveArchiveFilters").addEventListener("click", () => {
+        if (!requireStaffSession() || !isAdministrator()) return;
+        document.getElementById("archiveActiveSearch").value = "";
+        document.getElementById("archiveActiveFrom").value = "";
+        document.getElementById("archiveActiveTo").value = "";
+        renderArchiveActiveTable();
+      });
+      document.getElementById("selectAllActiveArchive").addEventListener("change", (e) => {
+        document.querySelectorAll(".active-archive-cb").forEach((cb) => {
+          cb.checked = e.target.checked;
+        });
+      });
+      document.getElementById("btnArchiveSelected").addEventListener("click", handleArchiveSelected);
+
+      ["archiveStoredSearch", "archiveStoredFrom", "archiveStoredTo"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          if (requireStaffSession() && isAdministrator()) renderArchiveStoredTable();
+        });
+      });
+      document.getElementById("btnResetStoredArchiveFilters").addEventListener("click", () => {
+        if (!requireStaffSession() || !isAdministrator()) return;
+        document.getElementById("archiveStoredSearch").value = "";
+        document.getElementById("archiveStoredFrom").value = "";
+        document.getElementById("archiveStoredTo").value = "";
+        renderArchiveStoredTable();
+      });
+      document.getElementById("selectAllStoredArchive").addEventListener("change", (e) => {
+        document.querySelectorAll(".stored-archive-cb").forEach((cb) => {
+          cb.checked = e.target.checked;
+        });
+      });
+      document.getElementById("btnRestoreArchived").addEventListener("click", handleRestoreArchived);
+      document.getElementById("btnDeleteArchived").addEventListener("click", handleDeleteArchived);
+
+      // Sync dashboard automatically when terminal.html records attendance in another tab
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEYS.USERS || e.key === STORAGE_KEYS.VISITS || e.key === STORAGE_KEYS.ARCHIVED_VISITS) {
+          refreshAllViews();
+        }
+      });
+
+      applyAuthUI();
+
+      // Re-check the login gate if the browser restores this page from its
+      // back/forward cache (for example, after logout).
+      window.addEventListener("pageshow", () => {
+        applyAuthUI();
+      });
+    });
+  </script>
+
+
+</body></html>

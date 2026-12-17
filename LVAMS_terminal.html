@@ -1,0 +1,1327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Terminal | Aklan State University – Ibajay Campus LVAMS</title>
+  <style data-stitch-css-vh="80fdaf56b757af3a===
+    /* University-style palette: Navy Blue, White, Light Gray */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --navy-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --exit-bg: #fff7ed;
+      --exit-border: #fdba74;
+      --exit-text: #9a3412;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top prototype banner */
+    .prototype-banner {
+      background-color: #fef08a;
+      color: #713f12;
+      border-bottom: 2px solid #eab308;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    /* University header */
+    .terminal-header {
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .campus-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .system-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .live-clock {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Centered terminal workspace */
+    .terminal-main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .step-view {
+      display: none;
+    }
+
+    .step-view.active {
+      display: block;
+    }
+
+    .step-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .step-subheading {
+      font-size: 17px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    /* Step 1: Large touchscreen-friendly category buttons */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cat-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 170px;
+      padding: 24px 18px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.08s, box-shadow 0.15s;
+    }
+
+    .cat-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.12);
+    }
+
+    .cat-btn:active {
+      transform: translateY(2px);
+    }
+
+    .cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-title {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .cat-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Step 2: Authentication form */
+    .selected-badge-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .selected-badge {
+      display: inline-block;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .auth-form {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type=&#34;text&#34;],
+    input[type=&#34;password&#34;] {
+      width: 100%;
+      padding: 16px 18px;
+      font-size: 20px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .input-with-toggle {
+      padding-right: 90px !important;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.16);
+    }
+
+    .toggle-pin-btn {
+      position: absolute;
+      right: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .toggle-pin-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 16px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .error-banner {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      background: var(--error-bg);
+      border: 2px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 16px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .error-banner.show {
+      display: block;
+    }
+
+    /* Step 3: Confirmation screen */
+    .confirm-box {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      border: 2px solid var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .confirm-box.is-exit {
+      border-color: var(--exit-border);
+      background: var(--exit-bg);
+      color: var(--exit-text);
+    }
+
+    .confirm-action {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .confirm-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .confirm-meta {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .confirm-time {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .terminal-footer {
+      text-align: center;
+      padding: 16px 20px 28px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+      .cat-btn {
+        min-height: 115px;
+      }
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+    }
+  ">
+    /* University-style palette: Navy Blue, White, Light Gray */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --navy-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --exit-bg: #fff7ed;
+      --exit-border: #fdba74;
+      --exit-text: #9a3412;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 1024px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top prototype banner */
+    .prototype-banner {
+      background-color: #fef08a;
+      color: #713f12;
+      border-bottom: 2px solid #eab308;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    /* University header */
+    .terminal-header {
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .campus-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .system-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .live-clock {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Centered terminal workspace */
+    .terminal-main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .step-view {
+      display: none;
+    }
+
+    .step-view.active {
+      display: block;
+    }
+
+    .step-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .step-subheading {
+      font-size: 17px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    /* Step 1: Large touchscreen-friendly category buttons */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cat-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 170px;
+      padding: 24px 18px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.08s, box-shadow 0.15s;
+    }
+
+    .cat-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.12);
+    }
+
+    .cat-btn:active {
+      transform: translateY(2px);
+    }
+
+    .cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-title {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .cat-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Step 2: Authentication form */
+    .selected-badge-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .selected-badge {
+      display: inline-block;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .auth-form {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 16px 18px;
+      font-size: 20px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .input-with-toggle {
+      padding-right: 90px !important;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.16);
+    }
+
+    .toggle-pin-btn {
+      position: absolute;
+      right: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .toggle-pin-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 16px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .error-banner {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      background: var(--error-bg);
+      border: 2px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 16px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .error-banner.show {
+      display: block;
+    }
+
+    /* Step 3: Confirmation screen */
+    .confirm-box {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      border: 2px solid var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .confirm-box.is-exit {
+      border-color: var(--exit-border);
+      background: var(--exit-bg);
+      color: var(--exit-text);
+    }
+
+    .confirm-action {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .confirm-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .confirm-meta {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .confirm-time {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .terminal-footer {
+      text-align: center;
+      padding: 16px 20px 28px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+      .cat-btn {
+        min-height: 115px;
+      }
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Prototype notice -->
+  <div class="prototype-banner">PROTOTYPE - sample data only</div>
+
+  <!-- University Header -->
+  <header class="terminal-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="campus-name">Aklan State University – Ibajay Campus</h1>
+        <p class="system-subtitle">Library Visitor and Attendance Management System (LVAMS) • Self-Service Terminal</p>
+      </div>
+      <div class="live-clock" id="liveClock" aria-live="polite">Loading time...</div>
+    </div>
+  </header>
+
+  <main class="terminal-main">
+    <div class="card">
+      <!-- STEP 1: CATEGORY SELECTION -->
+      <section id="stepCategory" class="step-view active" aria-label="Select Visitor Category">
+        <h2 class="step-heading">Welcome to the Library</h2>
+        <p class="step-subheading">Tap your category to record your Time In or Time Out.</p>
+
+        <div class="category-grid">
+          <button type="button" class="cat-btn" data-category="Student">
+            <span class="cat-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </span>
+            <span class="cat-title">Student</span>
+            <span class="cat-hint">Enrolled ASU-Ibajay students</span>
+          </button>
+
+          <button type="button" class="cat-btn" data-category="FacultyEmployee">
+            <span class="cat-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+              </svg>
+            </span>
+            <span class="cat-title">Faculty / Employee / Staff</span>
+            <span class="cat-hint">Teaching, non-teaching personnel, and library staff</span>
+          </button>
+
+          <button type="button" class="cat-btn" data-category="Visitor">
+            <span class="cat-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="cat-title">Visitor</span>
+            <span class="cat-hint">External guests &amp; researchers</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: USER AUTHENTICATION -->
+      <section id="stepAuth" class="step-view" aria-label="User Authentication">
+        <div class="selected-badge-wrap">
+          <span class="selected-badge" id="selectedCategoryLabel">Category: Student</span>
+        </div>
+        <h2 class="step-heading">Enter Your Credentials</h2>
+        <p class="step-subheading">Enter your ID Number and PIN to record Time In or Time Out.</p>
+
+        <form id="terminalAuthForm" class="auth-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="termIdInput">ID Number</label>
+            <input type="text" id="termIdInput" placeholder="e.g. 2026-0001" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="termPinInput">PIN</label>
+            <div class="input-wrap">
+              <input type="password" id="termPinInput" class="input-with-toggle" placeholder="Enter your PIN" autocomplete="off">
+              <button type="button" id="togglePinBtn" class="toggle-pin-btn" aria-label="Show or hide PIN">Show</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnBackToCategories" class="btn btn-secondary">Back</button>
+            <button type="submit" id="btnSubmitAttendance" class="btn btn-primary">Submit</button>
+          </div>
+
+          <div id="authError" class="error-banner" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+<!-- STEP 3: CURRENT ATTENDANCE STATUS -->
+      <section id="stepStatus" class="step-view" aria-label="Current Attendance Status">
+        <div class="confirm-box">
+          <div class="confirm-action">YOUR ATTENDANCE STATUS</div>
+          <div id="statusName" class="confirm-name">Student Name</div>
+          <div id="statusLabel" class="confirm-meta">Not currently inside the library</div>
+
+          <div style="margin: 20px 0; padding: 16px; background: #ffffff; border: 1px solid var(--border); border-radius: 8px;">
+            <p><strong>Last Time In:</strong></p>
+            <p id="statusTimeIn">No previous record</p>
+            <br>
+            <p><strong>Last Time Out:</strong></p>
+            <p id="statusTimeOut">No previous record</p>
+          </div>
+
+          <button type="button" id="btnConfirmAttendance" class="btn btn-primary" style="min-width: 240px;">
+            Confirm Attendance
+          </button>
+          <br><br>
+          <button type="button" id="btnCancelAttendance" class="btn btn-secondary">
+            Cancel / Return Home
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: ATTENDANCE CONFIRMATION -->
+      <section id="stepConfirm" class="step-view" aria-label="Attendance Confirmation">
+        <div id="confirmBox" class="confirm-box">
+          <div id="confirmAction" class="confirm-action">Time In Recorded</div>
+          <div id="confirmName" class="confirm-name">Visitor Name</div>
+          <div id="confirmMeta" class="confirm-meta">ID: 2026-0001 • Student</div>
+          <div id="confirmTime" class="confirm-time">08:30 AM</div>
+          <div>
+            <button type="button" id="btnReturnHome" class="btn btn-primary" style="min-width: 240px;">Return to Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="terminal-footer">
+    Aklan State University – Ibajay Campus Library • Academic Prototype (localStorage)
+  </footer>
+
+  <script>
+    /* =========================================================================
+       LVAMS Attendance Terminal
+       Reads and writes directly to shared localStorage keys:
+       - lvams_users_v1
+       - lvams_visits_v1
+       ========================================================================= */
+
+    const STORAGE_KEYS = {
+      USERS: "lvams_users_v1",
+      VISITS: "lvams_visits_v1"
+    };
+
+    let selectedTerminalCategory = null; // "Student" | "FacultyEmployee" | "Visitor"
+    let pendingAttendanceUser = null;
+    
+    // SHA-256 PIN hashing using the Web Crypto API (matches index.html)
+    async function hashPin(pin) {
+      const data = new TextEncoder().encode(pin);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function toLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatTimeDisplay(isoStr) {
+      return new Date(isoStr).toLocaleString([], {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function formatDuration(timeInIso, timeOutIso) {
+      const diffMs = Math.max(0, new Date(timeOutIso) - new Date(timeInIso));
+      const totalMins = Math.floor(diffMs / 60000);
+      const hours = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      return hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+    }
+
+    function loadUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function loadStaffAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem("lvams_staff_v1")) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function loadVisits() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.VISITS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveVisits(visits) {
+      localStorage.setItem(STORAGE_KEYS.VISITS, JSON.stringify(visits));
+    }
+
+    function showStep(stepId) {
+      document.querySelectorAll(".step-view").forEach((el) => el.classList.remove("active"));
+      document.getElementById(stepId).classList.add("active");
+    }
+
+    function showAuthError(msg) {
+      const errEl = document.getElementById("authError");
+      errEl.textContent = msg;
+      errEl.classList.add("show");
+    }
+
+    function clearAuthError() {
+      const errEl = document.getElementById("authError");
+      errEl.textContent = "";
+      errEl.classList.remove("show");
+    }
+
+    function resetToHome() {
+      selectedTerminalCategory = null;
+      pendingAttendanceUser = null;
+      document.getElementById("termIdInput").value = "";
+      document.getElementById("termPinInput").value = "";
+      document.getElementById("termPinInput").type = "password";
+      document.getElementById("togglePinBtn").textContent = "Show";
+      clearAuthError();
+      showStep("stepCategory");
+    }
+
+    // Normalize account values so capitalization and harmless spacing differences
+    // do not cause a valid registered account to be rejected.
+    function normalizeAccountValue(value) {
+      return String(value ?? "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+    }
+
+    // Check whether the user's stored category matches the selected terminal button.
+    function categoryMatches(userCategory, terminalSelection) {
+      const category = normalizeAccountValue(userCategory);
+      if (terminalSelection === "Student") return category === "student";
+      if (terminalSelection === "FacultyEmployee") {
+        return ["faculty", "employee", "staff", "administrator", "admin"].includes(category);
+      }
+      if (terminalSelection === "Visitor") return category === "visitor";
+      return false;
+    }
+
+    function getCategoryDisplayLabel(terminalSelection) {
+      if (terminalSelection === "FacultyEmployee") return "Faculty / Employee";
+      return terminalSelection;
+    }
+
+    function showAttendanceStatus(user) {
+  const visits = loadVisits();
+
+  const userVisits = visits
+    .filter(v =>
+      v.userId &&
+      v.userId.toLowerCase() === user.idNumber.toLowerCase()
+    )
+    .sort((a, b) => new Date(b.timeIn) - new Date(a.timeIn));
+
+  const latestVisit = userVisits[0] || null;
+  const openVisit = userVisits.find(v => !v.timeOut) || null;
+
+  document.getElementById("statusName").textContent = user.fullName;
+
+  document.getElementById("statusLabel").textContent = openVisit
+    ? "You are currently CHECKED IN. Please check out when leaving."
+    : "You are currently CHECKED OUT. You may check in now.";
+
+  document.getElementById("statusTimeIn").textContent =
+    latestVisit?.timeIn
+      ? new Date(latestVisit.timeIn).toLocaleTimeString([], {
+  hour: "2-digit",
+  minute: "2-digit"
+})
+      : "No previous record";
+
+  document.getElementById("statusTimeOut").textContent =
+    latestVisit?.timeOut
+      ? new Date(latestVisit.timeOut).toLocaleTimeString([], {
+  hour: "2-digit",
+  minute: "2-digit"
+})
+      : "Not yet checked out";
+
+  document.getElementById("btnConfirmAttendance").textContent =
+    openVisit ? "Confirm Check Out" : "Confirm Check In";
+
+  pendingAttendanceUser = user;
+  showStep("stepStatus");
+}
+    // Handle authentication and automatic Time In / Time Out recording
+    async function handleAttendanceSubmit() {
+      clearAuthError();
+
+      const idNumber = String(document.getElementById("termIdInput").value || "").trim();
+      const pin = String(document.getElementById("termPinInput").value || "").trim();
+      const normalizedId = normalizeAccountValue(idNumber);
+
+      if (!idNumber || !pin) {
+        showAuthError("Please enter both your ID Number and PIN.");
+        return;
+      }
+
+      let user = null;
+
+      // Staff and Administrators use their separate attendance PIN, not dashboard password.
+      if (selectedTerminalCategory === "FacultyEmployee") {
+        const staff = loadStaffAccounts().find((s) =>
+          normalizeAccountValue(s.staffId) === normalizedId
+        );
+
+        if (staff) {
+          if (normalizeAccountValue(staff.status) && normalizeAccountValue(staff.status) !== "active") {
+            showAuthError(`Account inactive: ${staff.fullName || staff.staffId} cannot record attendance. Please contact the Administrator.`);
+            return;
+          }
+          const storedStaffPinHash = String(staff.attendancePinHash || "").trim().toLowerCase();
+          if (!storedStaffPinHash) {
+            showAuthError("No attendance PIN is set for this staff account. Please ask the Administrator to set one.");
+            return;
+          }
+          const enteredHash = (await hashPin(pin)).toLowerCase();
+          if (enteredHash !== storedStaffPinHash) {
+            showAuthError("Incorrect attendance PIN. Please check the PIN assigned by the Administrator.");
+            return;
+          }
+          user = {
+            idNumber: String(staff.staffId).trim(),
+            fullName: staff.fullName || staff.staffId,
+            category: normalizeAccountValue(staff.role) === "administrator" ? "Administrator" : "Staff",
+            status: staff.status || "active"
+          };
+        }
+      }
+
+      // Students, Faculty, Employees, and Visitors are stored in lvams_users_v1.
+      if (!user) {
+        const users = loadUsers();
+        user = users.find((u) => normalizeAccountValue(u.idNumber) === normalizedId);
+
+        if (!user) {
+          showAuthError(`ID Number "${idNumber}" was not found. Please check the ID or ask library staff to verify the registration.`);
+          return;
+        }
+
+        if (!categoryMatches(user.category, selectedTerminalCategory)) {
+          showAuthError(
+            `Category mismatch: this ID is registered as ${user.category || "an unspecified category"}, not ${getCategoryDisplayLabel(selectedTerminalCategory)}. Please select the correct category.`
+          );
+          return;
+        }
+
+        // Treat a missing legacy status as active; explicitly inactive/disabled accounts remain blocked.
+        const accountStatus = normalizeAccountValue(user.status);
+        if (accountStatus && !["active", "enabled"].includes(accountStatus)) {
+          showAuthError(`Account inactive: ${user.fullName || user.idNumber} cannot record attendance. Please contact library staff.`);
+          return;
+        }
+
+        const storedPinHash = String(user.pinHash || user.attendancePinHash || "").trim().toLowerCase();
+        if (!storedPinHash) {
+          showAuthError("This account has no saved PIN. Please ask library staff to update the account PIN.");
+          return;
+        }
+
+        const enteredHash = (await hashPin(pin)).toLowerCase();
+        if (enteredHash !== storedPinHash) {
+          showAuthError("Incorrect PIN. Please check the PIN registered for this account.");
+          return;
+        }
+      }
+
+      pendingAttendanceUser = user;
+      document.getElementById("termPinInput").value = "";
+      showAttendanceStatus(user);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleString([], {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function confirmAttendance() {
+  if (!pendingAttendanceUser) {
+    alert("Please authenticate first.");
+    resetToHome();
+    return;
+  }
+
+  const user = pendingAttendanceUser;
+  const visits = loadVisits();
+
+  const openVisit = visits.find(
+    v =>
+      v.userId &&
+      v.userId.toLowerCase() === user.idNumber.toLowerCase() &&
+      !v.timeOut
+  );
+
+  const now = new Date();
+
+  const confirmBox = document.getElementById("confirmBox");
+  const confirmAction = document.getElementById("confirmAction");
+  const confirmName = document.getElementById("confirmName");
+  const confirmMeta = document.getElementById("confirmMeta");
+  const confirmTime = document.getElementById("confirmTime");
+
+  if (!openVisit) {
+    const newVisit = {
+      id: "v-" + Date.now(),
+      userId: user.idNumber,
+      fullName: user.fullName,
+      category: user.category,
+      date: toLocalDateStr(now),
+      timeIn: now.toISOString(),
+      timeOut: null
+    };
+
+    visits.push(newVisit);
+    saveVisits(visits);
+
+    confirmBox.classList.remove("is-exit");
+    confirmAction.textContent = "Time In Recorded";
+    confirmName.textContent = user.fullName;
+    confirmMeta.textContent = `ID: ${user.idNumber} • ${user.category}`;
+    confirmTime.textContent = `Time In: ${formatTimeDisplay(newVisit.timeIn)}`;
+
+  } else {
+    openVisit.timeOut = now.toISOString();
+    saveVisits(visits);
+
+    const dur = formatDuration(openVisit.timeIn, openVisit.timeOut);
+
+    confirmBox.classList.add("is-exit");
+    confirmAction.textContent = "Time Out Recorded";
+    confirmName.textContent = user.fullName;
+    confirmMeta.textContent =
+      `ID: ${user.idNumber} • ${user.category} • Duration: ${dur}`;
+    confirmTime.textContent =
+      `Time Out: ${formatTimeDisplay(openVisit.timeOut)}`;
+  }
+
+  document.getElementById("termPinInput").value = "";
+  pendingAttendanceUser = null;
+
+  showStep("stepConfirm");
+}
+    document.addEventListener("DOMContentLoaded", () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Category selection buttons
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTerminalCategory = btn.dataset.category;
+          document.getElementById("selectedCategoryLabel").textContent =
+            `Category: ${getCategoryDisplayLabel(selectedTerminalCategory)}`;
+          clearAuthError();
+          showStep("stepAuth");
+          document.getElementById("termIdInput").focus();
+        });
+      });
+
+      // Show/hide PIN toggle
+      document.getElementById("togglePinBtn").addEventListener("click", () => {
+        const pinInput = document.getElementById("termPinInput");
+        const toggleBtn = document.getElementById("togglePinBtn");
+        if (pinInput.type === "password") {
+          pinInput.type = "text";
+          toggleBtn.textContent = "Hide";
+        } else {
+          pinInput.type = "password";
+          toggleBtn.textContent = "Show";
+        }
+      });
+
+      // Back & Return Home
+      document.getElementById("btnBackToCategories").addEventListener("click", resetToHome);
+      document.getElementById("btnReturnHome").addEventListener("click", resetToHome);
+      document.getElementById("btnConfirmAttendance")
+      .addEventListener("click", confirmAttendance);
+
+      document.getElementById("btnCancelAttendance")
+      .addEventListener("click", resetToHome);
+
+      // Submit attendance
+      document.getElementById("terminalAuthForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleAttendanceSubmit();
+      });
+    });
+  </script>
+
+
+</body></html>
